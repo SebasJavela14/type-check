@@ -114,6 +114,7 @@ details.more .in{display:flex; flex-direction:column; gap:8px; padding-top:8px}
 .picker .fontlist{width:auto; max-height:320px}
 .picker .count{font-size:12px; color:var(--fg-dim); padding:0 4px}
 .fontlist button:focus-visible{outline-offset:-2px}
+.sheet:focus-visible{outline-offset:-4px}
 .sharebox .row{display:flex; justify-content:flex-end}
 .sharebox .fine{font-size:12px; color:var(--fg-dim)}
 .sharebox,.fbbox{width:340px; padding:16px; display:flex; flex-direction:column; gap:12px}
@@ -256,6 +257,8 @@ body[data-layout="l2"][data-compare="on"] .sheet :is(.ed,.mob,.sizes,.brand){pad
   .ptop .r{display:flex; align-items:center; gap:8px}
   .ptop .r .sp{flex:1}
   .ptop .seg{overflow-x:auto}
+  .ptop .seg button{min-height:36px}
+  .pop :is(input:not([type=range]),textarea){font-size:16px} /* below 16px iOS zooms the page on focus */
   .pbot{display:flex !important; gap:8px; padding:8px 12px calc(8px + env(safe-area-inset-bottom)); border-top:1px solid var(--line-soft); background:var(--panel)}
   .pbot .chip{flex:1 1 0; min-width:0; display:flex; flex-direction:column; align-items:flex-start; border:1px solid var(--line); background:var(--raised); border-radius:10px; padding:8px 12px}
   .pbot .chip small{color:var(--fg-dim); font-size:11px}
@@ -530,6 +533,7 @@ const phoneBottom = () => `<div class="pbot">
 
 /* ── shells ─────────────────────────────────────── */
 function render(){
+  document.querySelector('meta[name="theme-color"]').content = S.theme === "dark" ? "#1a1a19" : "#fbfbf8";
   document.body.dataset.theme = S.theme; document.body.dataset.layout = S.layout;
   document.body.dataset.compare = S.compare ? "on" : "off"; document.body.dataset.min = S.min ? "on" : "off";
   const app = $("#app"), L = S.layout;
@@ -556,10 +560,10 @@ function render(){
 }
 
 /* ── popovers ───────────────────────────────────── */
-let popEl = null;
+let popEl = null, popBack = null;
 function closePop(){ if (popEl){ popEl.remove(); popEl = null; } document.querySelectorAll('[aria-expanded="true"]').forEach(b => b.setAttribute("aria-expanded","false")); }
 function openPop(anchor, html, place="below"){
-  closePop();
+  closePop(); popBack = opSel(anchor);
   popEl = document.createElement("div"); popEl.className = "pop"; popEl.innerHTML = html;
   document.body.appendChild(popEl);
   const r = anchor.getBoundingClientRect(), pw = popEl.offsetWidth, ph = popEl.offsetHeight;
@@ -571,6 +575,16 @@ function openPop(anchor, html, place="below"){
   popEl.style.left = x + "px"; popEl.style.top = y + "px";
   return popEl;
 }
+function openPicker(t){
+  const role = t.dataset.pick, pi = +(t.dataset.pi ?? S.active), inSheet = !!t.closest(".pop");
+  const back = inSheet ? `[data-act="psheet"][data-role="${role}"]` : opSel(t);
+  openPop(t, fontList(role, pi), innerWidth > 720 ? "right" : "below"); popBack = back;
+  if (!inSheet) t.setAttribute("aria-expanded", "true");
+  fillList(); setTimeout(() => popEl?.querySelector("input[type=search]")?.focus(), 20);
+}
+/* where focus goes when a popover closes: render() rebuilds the buttons, so keep a selector, not a node */
+const opSel = t => t.dataset.pick ? `[data-pick="${t.dataset.pick}"][data-pi="${t.dataset.pi}"]` : `[data-act="${t.dataset.act}"]` + (t.dataset.role ? `[data-role="${t.dataset.role}"]` : "");
+function focusBack(sel){ if (sel) [...document.querySelectorAll(sel)].find(e => e.offsetWidth)?.focus(); }
 const pickMemo = { h:{ q:"", cat:"all" }, b:{ q:"", cat:"all" } };
 const PICK_CATS = [["all","All"],["Serif","Serif"],["Sans Serif","Sans"],["Display","Display"],["Monospace","Mono"],["Handwriting","Script"]];
 function fontList(role, pi = S.active){
@@ -591,7 +605,7 @@ function fillList(){
   const list = pk.querySelector(".fontlist");
   list.innerHTML = rows.map(f => `<button role="option" data-font="${esc(f.name)}" data-role="${role}" data-pi="${pi}" aria-selected="${f.name === cur}" style="font-family:${esc(stack(f.name))}">${esc(f.name)}<small>${esc(CAT_SHORT[f.cat] || f.cat)}</small></button>`).join("") || `<p class="count" style="padding:12px 8px">No typeface matches “${esc(m.q)}”.</p>`;
   list.querySelectorAll("[data-font]").forEach(b => io.observe(b));
-  pk.querySelector(".count").textContent = all.length > rows.length ? `Showing the 200 most used of ${all.length.toLocaleString("en")}. Search to narrow.` : `${all.length.toLocaleString("en")} typefaces`;
+  pk.querySelector(":scope > .count").textContent = all.length > rows.length ? `Showing the 200 most used of ${all.length.toLocaleString("en")}. Search to narrow.` : `${all.length.toLocaleString("en")} typefaces`;
 }
 function pairCSS(p, label){
   return `/* ${label}: ${p.h.fam} + ${p.b.fam} (Type Check) */
@@ -672,8 +686,9 @@ document.addEventListener("click", e => {
   const t = e.target.closest("button, .sheet");
   if (!t){ if (popEl && !e.target.closest(".pop")) closePop(); return; }
   if (t.closest(".pop")){
+    if (t.dataset.pick){ openPicker(t); return; }
     if (t.dataset.cat){ const pk = t.closest(".picker"); pickMemo[pk.dataset.role].cat = t.dataset.cat; pk.querySelectorAll("[data-cat]").forEach(b => b.setAttribute("aria-pressed", String(b === t))); fillList(); return; }
-    if (t.dataset.font){ track("font_pick"); const pi = +(t.dataset.pi ?? S.active); S.active = pi; const f = S.pairs[pi][t.dataset.role]; f.fam = t.dataset.font; const m = F(f.fam); f.w = Math.min(m.max, Math.max(m.min, f.w)); closePop(); render(); }
+    if (t.dataset.font){ track("font_pick"); const pi = +(t.dataset.pi ?? S.active); S.active = pi; const f = S.pairs[pi][t.dataset.role]; f.fam = t.dataset.font; const m = F(f.fam); f.w = Math.min(m.max, Math.max(m.min, f.w)); const back = popBack; closePop(); render(); focusBack(back); }
     if (t.dataset.act === "copy"){ copyText(shareURL()).then(ok => { t.textContent = ok ? "Copied" : "Select and copy"; if (ok) track("copy_link"); }); }
     if (t.dataset.act === "copycss"){ copyText(cssText()).then(ok => { t.textContent = ok ? "Copied" : "Select and copy"; if (ok) track("copy_css"); }); }
     if (t.dataset.act === "send"){ const ta = $(".pop textarea"); if (!ta.value.trim()){ ta.focus(); return; } sendFeedback(ta.value.trim()); }
@@ -681,7 +696,7 @@ document.addEventListener("click", e => {
   }
   if (t.classList.contains("sheet")){ if (S.compare && +t.dataset.i !== S.active){ S.active = +t.dataset.i; render(); } return; }
   const a = t.dataset.act;
-  if (t.dataset.pick){ openPop(t, fontList(t.dataset.pick, +(t.dataset.pi ?? S.active)), innerWidth > 720 ? "right" : "below"); t.setAttribute("aria-expanded", "true"); fillList(); setTimeout(() => popEl?.querySelector("input[type=search]")?.focus(), 20); return; }
+  if (t.dataset.pick){ openPicker(t); return; }
   if (t.dataset.view){
     S.view = t.dataset.view; track("view_" + S.view); writeHash();
     document.querySelectorAll("[data-view]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.view === S.view)));
@@ -693,19 +708,20 @@ document.addEventListener("click", e => {
     openPop(t, `<div class="flyout">${pairTabsHTML()}${faceHTML(t.dataset.fly)}</div>`, "right"); t.setAttribute("aria-expanded","true"); return;
   }
   if (a === "shuffle"){ track("shuffle");
-    const p = PAIRS[Math.floor(Math.random() * PAIRS.length)];
-    const keep = P(); S.pairs[S.active] = { h:{...keep.h, fam:p[0], w:p[1]}, b:{...keep.b, fam:p[2], w:p[3]} }; render(); swapStage(); pulse(document.querySelector('.l2card [data-act="shuffle"]')); return;
+    const keep = P(), pool = PAIRS.filter(q => q[0] !== keep.h.fam || q[2] !== keep.b.fam);
+    const p = pool[Math.floor(Math.random() * pool.length)];
+    S.pairs[S.active] = { h:{...keep.h, fam:p[0], w:p[1]}, b:{...keep.b, fam:p[2], w:p[3]} }; render(); swapStage(); pulse(document.querySelector('.l2card [data-act="shuffle"]')); return;
   }
   if (a === "compare"){ track("compare_add"); S.pairs[1] = pair(PAIRS[1]); S.compare = true; S.active = 1; S.justAdded = true; render(); S.justAdded = false; return; }
   if (a === "uncompare"){ track("compare_remove"); S.compare = false; S.active = 0; S.pairs.length = 1; render(); return; }
   if (a === "min"){ S.min = !S.min; closePop(); render(); return; }
-  if (a === "theme"){ S.theme = S.theme === "dark" ? "light" : "dark"; document.querySelector('meta[name="theme-color"]').content = S.theme === "dark" ? "#1a1a19" : "#fbfbf8"; render(); pulse(document.querySelector('.l2acts [data-act="theme"]')); return; }
+  if (a === "theme"){ S.theme = S.theme === "dark" ? "light" : "dark"; render(); pulse(document.querySelector('.l2acts [data-act="theme"]')); return; }
   if (a === "share"){ track("share_open"); openPop(t, `<div class="sharebox"><h3>Share ${S.compare ? "these pairs" : "this pair"}</h3><p>Anyone with the link sees ${S.compare ? "both pairs" : "this pair"} exactly like this.</p>
     <div class="linkrow"><input readonly aria-label="Share link" value="${esc(shareURL())}"><button class="btn solid" data-act="copy">Copy link</button></div>
     <details><summary>Show CSS</summary><pre tabindex="0">${esc(cssText())}</pre><div class="row"><button class="btn" data-act="copycss">Copy CSS</button></div></details>
     ${CLARITY_ID ? `<p class="fine">Anonymous usage stats via Microsoft Clarity, no cookies.</p>` : ""}</div>`, "below"); return; }
   if (a === "feedback"){ openPop(t, `<div class="fbbox"><h3>Feedback</h3><p>What would make Type Check better for your work?</p><textarea aria-label="Your feedback" placeholder="I'd like to…"></textarea><button class="btn solid" data-act="send">Send</button></div>`); setTimeout(() => $(".pop textarea")?.focus(), 30); return; }
-  if (a === "psheet"){ openPop(t, faceHTML(t.dataset.role)); popEl.classList.add("psheet"); popEl.style.left = ""; popEl.style.top = ""; return; }
+  if (a === "psheet"){ openPop(t, faceHTML(t.dataset.role)); popEl.classList.add("psheet"); popEl.querySelectorAll("input[type=range]").forEach(setPct); popEl.style.left = ""; popEl.style.top = ""; return; }
 });
 document.addEventListener("input", e => {
   if (e.target.matches(".picker input[type=search]")){ pickMemo[e.target.closest(".picker").dataset.role].q = e.target.value; fillList(); return; }
@@ -717,7 +733,7 @@ document.addEventListener("input", e => {
   refreshVars(); writeHashSoon();
 });
 document.addEventListener("keydown", e => {
-  if (e.key === "Escape") return closePop();
+  if (e.key === "Escape"){ if (popEl){ const back = popBack; closePop(); focusBack(back); } return; }
   if (!popEl || !["ArrowDown", "ArrowUp"].includes(e.key)) return;
   const opts = [...popEl.querySelectorAll("[data-font]")]; if (!opts.length) return;
   e.preventDefault();
@@ -1054,10 +1070,10 @@ function mountTune(){
   });
   box.addEventListener("toggle", () => { if (!box.open) cpClose(); });
 }
-readHash();
+const fromLink = readHash();
 mountTune();
 render();
-if (location.hash.length > 1) track("share_link_opened");
+if (fromLink) track("share_link_opened");
 </script>
 </body>
 </html>
