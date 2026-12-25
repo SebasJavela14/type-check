@@ -8,12 +8,13 @@ Pick two typefaces and check them on real text before you commit to them.
 
 ## What it does
 
-- **Three views of the same pair.** An editorial article, three phone screens, and a specimen sheet with the full type scale.
+- **Four views of the same pair.** An editorial article, phone screens, a size ladder, and a wall of posters.
 - **Compare two pairs side by side.** Click a sheet to edit it.
-- **Adjust only when you need it.** Weight, tracking, leading, measure, variable axes and the type scale live in one panel.
-- **1,600+ Google Fonts**, plus your own font files. Your files never leave your browser.
+- **Only the controls you need.** Typeface and weight are always there. Tracking and leading are under "More".
+- **1,600+ Google Fonts.**
 - **Share a link.** The link keeps the exact setup, so the other person sees what you see.
-- **Copy the CSS** as custom properties, ready to paste.
+- **Copy the CSS** as custom properties, ready to paste. It's inside Share.
+- **Dark and light.**
 
 ![Comparing two pairs](assets/compare.png)
 
@@ -25,7 +26,7 @@ Designed and built by [Sebastian Javela](https://sebasjavela.framer.website) wit
 
 ## Privacy
 
-Anonymous usage stats with Microsoft Clarity, no cookies. No accounts, nothing to sign up for. Your font files never leave your browser.
+Anonymous usage stats with Microsoft Clarity, no cookies. No accounts, nothing to sign up for. If you send feedback, only the text you write goes to a Google Form.
 
 ## License
 
