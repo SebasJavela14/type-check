@@ -516,7 +516,7 @@ const VIEWS = [["mobile","Mobile"],["sizes","System"],["editorial","Editorial"],
 
 const face = (fam, w) => ({ fam, w, ls:0, lh:null });
 const pair = p => ({ h:{...face(p[0],p[1]), lh:1.1}, b:{...face(p[2],p[3]), lh:1.6} });
-const S = { pairs:[pair(PAIRS[0])], active:0, compare:false, view:"editorial", theme:"dark", layout:"l2", min:false, more:{} };
+const S = { pairs:[pair(PAIRS[0])], active:0, compare:false, view:VIEWS[0][0], theme:"dark", layout:"l2", min:false, more:{} };
 
 /* ── helpers ────────────────────────────────────── */
 const $ = (s, r=document) => r.querySelector(s);
