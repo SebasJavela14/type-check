@@ -8,7 +8,7 @@ Pick two typefaces and check them on real text before you commit to them.
 
 ## What it does
 
-- **Four views of the same pair.** An editorial article, phone screens, a size ladder, and a wall of posters.
+- **Four views of the same pair.** Mobile (seven app screens), System (a full type spec), Editorial (six layouts) and Posters.
 - **Compare two pairs side by side.** Click a sheet to edit it.
 - **Only the controls you need.** Typeface and weight are always there. Tracking and leading are under "More".
 - **1,600+ Google Fonts.**

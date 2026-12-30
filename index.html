@@ -3,10 +3,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Type Check</title>
-<meta name="description" content="Pair two typefaces and see them on real text: an article, a phone screen, a size ladder and a wall of posters. Compare two pairs, share the link, copy the CSS.">
+<meta name="description" content="Pair two typefaces and see them on real text: six editorial layouts, seven app screens, a full type spec and a wall of posters. Compare two pairs, share the link, copy the CSS.">
 <meta property="og:title" content="Type Check">
 <meta property="og:description" content="Pair two typefaces and see them on real text.">
-<meta name="theme-color" content="#1a1a19">
+<meta name="theme-color" content="#141414">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23151515'/%3E%3Cpath fill='%23fff' d='M14 24L11.065 18.13A5.663 5.663 0 0 0 6 15L6 14L13 14L16 20L22 8L26 8L18 24Z'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,30 +16,31 @@
    No uppercase labels anywhere: sentence case, weight and size carry the hierarchy. */
 :root{
   --ui:"Geist","Helvetica Neue",Arial,sans-serif;
-  --a:#44f278; --b:#b69cff; --a-ink:#44f278; --b-ink:#b69cff; --on-a:#151515; --on-b:#151515;
   --ease:cubic-bezier(.2,0,0,1);
+  /* shape: every control is a pill. Two exceptions, because a pill cannot hold them:
+     boxes of text (feedback, CSS) and the panels and dialogs themselves */
+  --r-ctl:999px; --r-box:16px; --r-float:24px;
+  --ctl:36px; /* one height for every button and field in a row */
 }
+/* Neutrals: pure grey, one OKLCH lightness ladder per theme (explore/neutrals/palettes-2.js).
+   Page, panel and control are one small step apart. Green and purple share lightness and chroma,
+   so neither pair looks favoured. --line is only for slider tracks. */
 body[data-theme="dark"]{
-  --bg:#121211; --panel:#1c1c1b; --raised:#242422; --line:#72726e; --line-soft:#2c2c2a;
-  --fg:#ececE7; --fg-mid:#b5b5af; --fg-dim:#8c8c86; --solid:#ececE7; --on-solid:#121211;
-  --paper:#1a1a19; --pfg:#ececE7; --pmid:#adada7; --pdim:#8c8c86; --pline:#2e2e2c;
-  --shadow:0 1px 2px rgba(0,0,0,.4), 0 20px 44px -18px rgba(0,0,0,.7);
-  --soft:0 0 0 1px rgba(255,255,255,.04), 0 1px 1px rgba(0,0,0,.3), 0 6px 16px -4px rgba(0,0,0,.45), 0 24px 48px -16px rgba(0,0,0,.6);
-  --soft-hover:0 0 0 1px rgba(255,255,255,.06), 0 2px 4px rgba(0,0,0,.3), 0 10px 24px -6px rgba(0,0,0,.5);
-  --hi:inset 0 1px 0 rgba(255,255,255,.06);
-  --glass:rgba(36,36,34,.86);
+  --bg:#141414; --raised:#1c1c1c; --panel:#262626; --panel-hover:#303030; --on:#393939; --line:#4d4d4d; --line-soft:#2b2b2b;
+  --fg:#ededed; --fg-mid:#b6b6b6; --fg-dim:#979797; --solid:#ededed; --on-solid:#141414;
+  --paper:#141414; --pfg:#ededed; --pmid:#b6b6b6; --pdim:#979797; --pline:#282828;
+  --a:#75d792; --b:#c4abff; --a-ink:#75d792; --b-ink:#c4abff; --on-a:#141414; --on-b:#141414;
+  --soft:0 0 0 1px #2b2b2b, 0 16px 40px -20px rgba(0,0,0,.6);
+  --lift:0 0 0 0 transparent;
   color-scheme:dark;
 }
 body[data-theme="light"]{
-  --bg:#cfcfca; --panel:#dcdcd7; --raised:#ebebe6; --line:#71716c; --line-soft:#c8c8c3;
-  --fg:#161615; --fg-mid:#3d3d3a; --fg-dim:#555551; --solid:#161615; --on-solid:#ebebe6;
-  --paper:#fbfbf8; --pfg:#161615; --pmid:#454542; --pdim:#686864; --pline:#e7e7e2;
-  --a:#23cf5c; --b:#6d4ad8; --a-ink:#0a7a35; --b-ink:#6d4ad8; --on-a:#151515; --on-b:#fbfbf8;
-  --shadow:0 1px 2px rgba(0,0,0,.08), 0 20px 44px -18px rgba(0,0,0,.42);
-  --soft:0 0 0 1px rgba(0,0,0,.04), 0 1px 1px rgba(0,0,0,.04), 0 6px 16px -4px rgba(0,0,0,.08), 0 24px 48px -16px rgba(0,0,0,.16);
-  --soft-hover:0 0 0 1px rgba(0,0,0,.05), 0 2px 4px rgba(0,0,0,.06), 0 10px 24px -6px rgba(0,0,0,.14);
-  --hi:inset 0 1px 0 rgba(255,255,255,.7);
-  --glass:rgba(235,235,230,.86);
+  --bg:#fafafa; --raised:#ffffff; --panel:#f2f2f2; --panel-hover:#e9e9e9; --on:#ffffff; --line:#d1d1d1; --line-soft:#e5e5e5;
+  --fg:#171717; --fg-mid:#4e4e4e; --fg-dim:#6c6c6c; --solid:#171717; --on-solid:#fafafa;
+  --paper:#fafafa; --pfg:#171717; --pmid:#4e4e4e; --pdim:#6c6c6c; --pline:#e4e4e4;
+  --a:#5abc7a; --b:#ab92f0; --a-ink:#077239; --b-ink:#654e9d; --on-a:#141414; --on-b:#141414;
+  --soft:0 0 0 1px #e5e5e5, 0 1px 2px rgba(0,0,0,.03), 0 12px 32px -16px rgba(0,0,0,.1);
+  --lift:0 1px 3px rgba(0,0,0,.1);
   color-scheme:light;
 }
 *,*::before,*::after{box-sizing:border-box}
@@ -52,27 +53,24 @@ button svg{width:15px; height:15px; flex:0 0 auto}
 :focus-visible{outline:2px solid var(--fg); outline-offset:2px; border-radius:4px}
 
 /* ── shared controls ─────────────────────────────── */
-.btn{display:inline-flex; align-items:center; gap:8px; border:1px solid var(--line); background:transparent; border-radius:9px; padding:8px 12px; white-space:nowrap; transition:border-color .13s, background .13s, scale .15s var(--ease)}
-.btn:hover{border-color:var(--fg-dim)}
+.btn{display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:var(--ctl); border:1px solid transparent; background:var(--panel); border-radius:var(--r-ctl); padding:0 16px; white-space:nowrap; transition:background .13s, scale .15s var(--ease)}
+.btn:hover{background:var(--panel-hover)}
 .btn:active{scale:.97}
-.btn.solid{background:var(--solid); color:var(--on-solid); border-color:var(--solid)}
-.btn.ghost{border-color:transparent}
-.btn.ghost:hover{background:var(--raised)}
-.btn.round{border-radius:999px}
-.btn.icon{padding:8px; border-radius:999px}
+.btn.solid{background:var(--solid); color:var(--on-solid)}
+.btn.ghost{background:transparent}
+.btn.ghost:hover{background:var(--panel)}
+.btn.icon{padding:0; width:var(--ctl); flex:0 0 auto}
 .btn svg{width:15px; height:15px; flex:0 0 auto}
-.seg{display:flex; border:1px solid var(--line); border-radius:999px; padding:2px; gap:2px}
-.seg button{border:0; background:transparent; color:var(--fg-mid); padding:4px 12px; border-radius:999px; white-space:nowrap}
-.seg button[aria-pressed="true"]{background:var(--raised); color:var(--fg); font-weight:600; box-shadow:0 1px 2px rgba(0,0,0,.15)}
-.vseg button[aria-pressed="true"]{background:var(--solid); color:var(--on-solid); box-shadow:none}
-.seg.vert{flex-direction:column; border-radius:16px}
+.seg{display:flex; min-height:var(--ctl); background:var(--panel); border-radius:var(--r-ctl); padding:2px; gap:2px}
+.seg button{border:0; background:transparent; color:var(--fg-mid); padding:4px 12px; border-radius:var(--r-ctl); white-space:nowrap}
+.seg button[aria-pressed="true"]{background:var(--on); color:var(--fg); font-weight:600; box-shadow:var(--lift)}
 .title{font-weight:650; font-size:15px; letter-spacing:-.01em; white-space:nowrap}
 
 .face{display:flex; flex-direction:column; gap:8px; min-width:0}
 .face .role{display:flex; align-items:center; gap:8px; font-weight:600; font-size:13px}
 .face .row{display:flex; gap:8px; align-items:center}
 .pick{position:relative; flex:1 1 auto; min-width:0}
-.pick > button{width:100%; display:flex; align-items:center; justify-content:space-between; gap:8px; border:1px solid var(--line); background:var(--raised); border-radius:9px; padding:8px 12px; text-align:left}
+.pick > button{width:100%; display:flex; align-items:center; justify-content:space-between; gap:8px; border:1px solid transparent; background:var(--panel); min-height:var(--ctl); border-radius:var(--r-ctl); padding:4px 16px; text-align:left}
 .pick > button span{overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:15px}
 .pick > button svg{width:12px; height:12px; flex:0 0 auto; color:var(--fg-dim)}
 .slider{display:grid; grid-template-columns:auto 1fr auto; align-items:center; gap:12px; font-size:12.5px; color:var(--fg-mid)}
@@ -82,7 +80,7 @@ input[type=range]::-webkit-slider-runnable-track{height:3px; background:var(--li
 input[type=range]::-moz-range-track{height:3px; background:var(--line); border-radius:2px}
 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none; width:14px; height:14px; margin-top:-5.5px; border-radius:50%; background:var(--raised); border:1.5px solid var(--fg)}
 input[type=range]::-moz-range-thumb{width:12px; height:12px; border-radius:50%; background:var(--raised); border:1.5px solid var(--fg)}
-details.more > summary{list-style:none; cursor:pointer; color:var(--fg-dim); font-size:12.5px; display:inline-flex; align-items:center; gap:4px; padding:2px 0}
+details.more > summary{list-style:none; cursor:pointer; color:var(--fg-dim); font-size:12.5px; display:inline-flex; align-items:center; gap:8px; padding:4px 0}
 details.more > summary::-webkit-details-marker{display:none}
 details.more > summary::before{content:""; width:6px; height:6px; border-right:1.4px solid currentColor; border-bottom:1.4px solid currentColor; rotate:-45deg; transition:rotate .15s}
 details.more[open] > summary::before{rotate:45deg}
@@ -90,41 +88,46 @@ details.more > summary:hover{color:var(--fg)}
 details.more .in{display:flex; flex-direction:column; gap:8px; padding-top:8px}
 .dot{width:8px; height:8px; border-radius:50%; background:var(--acc)}
 .pairtabs{display:flex; gap:4px}
-.pairtabs button{display:inline-flex; align-items:center; gap:8px; border:1px solid var(--line); background:transparent; border-radius:999px; padding:4px 12px; color:var(--fg-mid)}
+.pairtabs button{display:inline-flex; align-items:center; gap:8px; border:1px solid transparent; background:var(--panel); border-radius:var(--r-ctl); padding:4px 12px; color:var(--fg-mid)}
 .pairtabs button[aria-pressed="true"]{color:var(--fg); border-color:var(--fg-mid); font-weight:600}
 .pairtabs i{width:7px; height:7px; border-radius:50%}
-.addcmp{display:flex; align-items:center; justify-content:center; gap:8px; border:1px dashed var(--line); background:transparent; border-radius:10px; padding:12px; color:var(--fg-mid)}
-.addcmp:hover{color:var(--fg); border-color:var(--fg-dim)}
+.addcmp{display:flex; align-items:center; justify-content:center; gap:8px; border:1px solid transparent; background:transparent; min-height:var(--ctl); border-radius:var(--r-ctl); padding:0 12px; color:var(--fg-mid)}
+.addcmp:hover{color:var(--fg); background:var(--panel)}
 
 /* popovers */
-.pop{position:fixed; z-index:100; background:var(--raised); border:1px solid var(--line); border-radius:12px; box-shadow:var(--shadow); padding:8px; animation:popIn .16s var(--ease)}
+.pop{position:fixed; z-index:100; max-width:calc(100vw - 16px); background:var(--raised); border:0; border-radius:var(--r-float); box-shadow:var(--soft); padding:16px; overflow-y:auto; overscroll-behavior:contain; animation:popIn .16s var(--ease)}
 @keyframes popIn{from{opacity:0; translate:0 4px}}
 .pop[hidden]{display:none}
 .fontlist{width:280px; max-height:360px; overflow-y:auto; display:flex; flex-direction:column}
 .fontlist .grp{padding:8px 12px 4px; color:var(--fg-dim); font-size:12px}
-.fontlist button{border:0; background:transparent; text-align:left; padding:8px 12px; border-radius:7px; font-size:17px; display:flex; justify-content:space-between; align-items:baseline; gap:12px}
+.fontlist button{border:0; background:transparent; text-align:left; padding:8px 16px; border-radius:var(--r-ctl); font-size:17px; display:flex; justify-content:space-between; align-items:baseline; gap:12px}
 .fontlist button small{font:12px var(--ui); color:var(--fg-dim)}
 .fontlist button:hover{background:var(--panel)}
-.fontlist button[aria-selected="true"]{background:var(--panel); box-shadow:inset 0 0 0 1px var(--fg-dim)}
-.picker{width:320px; display:flex; flex-direction:column; gap:8px; padding:4px}
-.picker input[type=search]{border:1px solid var(--line); background:var(--panel); border-radius:9px; padding:8px 10px; font-size:13.5px; width:100%}
-.picker .cats{display:flex; flex-wrap:wrap; gap:4px}
-.picker .cats button{border:1px solid var(--line-soft); background:transparent; border-radius:999px; padding:3px 10px; font-size:12.5px; color:var(--fg-mid)}
-.picker .cats button[aria-pressed="true"]{background:var(--solid); color:var(--on-solid); border-color:var(--solid)}
-.picker .fontlist{width:auto; max-height:320px}
+.fontlist button[aria-selected="true"]{background:var(--panel); font-weight:inherit}
+.pop.haspicker{display:flex; overflow:hidden; padding:12px}
+.picker{width:320px; max-width:100%; min-height:0; flex:1 1 auto; display:flex; flex-direction:column; gap:12px}
+.picker .find,.pophd{display:flex; align-items:center; gap:8px}
+.pophd h3{flex:1}
+.pophd .btn{margin:-8px -8px -8px 0}
+.picker input[type=search]{border:1px solid transparent; background:var(--panel); min-height:var(--ctl); border-radius:var(--r-ctl); padding:0 16px; font-size:13.5px; flex:1; min-width:0}
+.picker .cats{display:flex; gap:4px}
+.picker .cats button{flex:1 1 auto}
+.picker .cats button{border:1px solid transparent; background:transparent; border-radius:var(--r-ctl); min-height:28px; padding:0 8px; font-size:12.5px; color:var(--fg-mid)}
+.picker .cats button:hover{color:var(--fg)}
+.picker .cats button[aria-pressed="true"]{background:var(--panel-hover); color:var(--fg)}
+.picker .fontlist{width:auto; height:320px; max-height:none; flex:0 1 auto; min-height:96px}
 .picker .count{font-size:12px; color:var(--fg-dim); padding:0 4px}
 .fontlist button:focus-visible{outline-offset:-2px}
 .sheet:focus-visible{outline-offset:-4px}
-.sharebox .row{display:flex; justify-content:flex-end}
+.sharebox .row{display:flex; justify-content:flex-end; margin-top:8px}
 .sharebox .fine{font-size:12px; color:var(--fg-dim)}
-.sharebox,.fbbox{width:340px; padding:16px; display:flex; flex-direction:column; gap:12px}
+.sharebox,.fbbox{width:340px; max-width:100%; display:flex; flex-direction:column; gap:12px}
 .sharebox h3,.fbbox h3{margin:0; font-size:14px; font-weight:600}
 .sharebox p,.fbbox p{margin:0; color:var(--fg-mid); font-size:12.5px}
 .linkrow{display:flex; gap:8px}
-.linkrow input{flex:1; min-width:0; border:1px solid var(--line); background:var(--panel); border-radius:8px; padding:8px 8px; font-size:12px}
-.sharebox details summary{cursor:pointer; color:var(--fg-mid); font-size:12.5px}
-.sharebox pre{margin:8px 0 0; padding:12px; background:var(--panel); border-radius:8px; font:11.5px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace; overflow:auto; max-height:200px}
-.fbbox textarea{border:1px solid var(--line); background:var(--panel); border-radius:8px; padding:8px; min-height:96px; resize:vertical}
+.linkrow input{flex:1; min-width:0; border:1px solid transparent; background:var(--panel); min-height:var(--ctl); border-radius:var(--r-ctl); padding:0 16px; font-size:12px}
+.sharebox pre{margin:8px 0 0; padding:12px; background:var(--panel); border-radius:var(--r-box); font:11.5px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace; overflow:auto; max-height:200px}
+.fbbox textarea{border:1px solid transparent; background:var(--panel); border-radius:var(--r-box); padding:12px 16px; min-height:96px; resize:vertical}
 .fbbox .btn{justify-content:center}
 .fbbox .sent{color:var(--fg); font-weight:600}
 
@@ -142,41 +145,154 @@ body[data-compare="on"] .sheet .tag{display:flex}
 .h{font-family:var(--hf); font-weight:var(--hw); letter-spacing:var(--hls); line-height:var(--hlh); text-wrap:balance}
 .t{font-family:var(--bf); font-weight:var(--bw); letter-spacing:var(--bls); line-height:var(--blh)}
 
-.ed{max-width:calc(66ch + 80px); margin:0 auto; padding:64px 40px 140px; font-size:var(--base)}
+.sh{font:13px/1.4 var(--ui); color:var(--pdim); margin:0 0 24px} /* names a sample: interface font, so it is never read as part of it */
+.sh b{color:var(--pfg); font-weight:600}
+
+/* Editorial: six layouts, one brand. The sheet can be half a screen, so they answer to their own width */
+.ed{container:ed / inline-size; max-width:960px; margin:0 auto; padding:64px 40px 140px; font-size:var(--base)}
+.ed > section{padding:72px 0; border-top:1px solid var(--pline)}
+.ed > section:first-child{padding-top:0; border-top:0}
+.ed p{margin:0 0 1.1em}
+.ed p.sh{margin:0 0 24px}
+.ed h2{font-size:var(--h2); margin:0 0 .6em}
+.ed h3{font-size:var(--h3); margin:0 0 .4em}
+.ed .meta{font-size:var(--small); color:var(--pdim)}
+.ed .art{max-width:66ch; margin:0 auto}
 .ed .kick{font-size:var(--small); color:var(--acc-ink); margin:0 0 16px; font-weight:600}
 .ed h1{font-size:var(--h1); margin:0 0 24px}
 .ed .deck{font-size:var(--h3); color:var(--pmid); margin:0 0 24px; line-height:1.4}
 .ed .by{font-size:var(--small); color:var(--pdim); border-top:1px solid var(--pline); padding-top:16px; margin:0 0 32px}
-.ed p{margin:0 0 1.1em}
-.ed h2{font-size:var(--h2); margin:1.6em 0 .6em}
+.ed .art h2{margin:1.6em 0 .6em}
 .ed blockquote{margin:1.6em 0; padding-left:24px; border-left:2px solid var(--acc); font-size:var(--h3); font-family:var(--hf); font-weight:var(--hw); line-height:1.3}
-.ed .stats{display:grid; grid-template-columns:repeat(2,1fr); gap:1px; background:var(--pline); border:1px solid var(--pline); margin:2em 0}
+.ed .stats{display:grid; grid-template-columns:repeat(2,1fr); gap:1px; background:var(--pline); border:1px solid var(--pline); margin:2em 0 0}
 .ed .stats div{background:var(--paper); padding:16px 16px}
 .ed .stats span{display:block; font-size:var(--small); color:var(--pdim); margin-bottom:4px}
 .ed .stats b{font-family:var(--hf); font-weight:var(--hw); font-size:var(--h3); font-variant-numeric:lining-nums tabular-nums}
+.mag h2{font-size:min(calc(var(--base) * 4.236), 12.5cqi); max-width:12ch; margin:0 0 32px; line-height:calc(var(--hlh) * .94)}
+.mag .cols{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,3fr); gap:32px; border-top:1px solid var(--pfg); padding-top:16px}
+.mag .run{columns:2; column-gap:32px}
+.mag .run p:last-child{margin:0}
+.mag .run p:first-child::first-letter{font-family:var(--hf); font-weight:var(--hw); font-size:3.4em; line-height:.82; float:left; padding:.06em .08em 0 0; color:var(--acc-ink)}
+.talk .qa{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,3fr); gap:0 32px; margin-top:32px}
+.talk .qa h3{margin:0 0 .5em}
+.talk .qa p{max-width:60ch}
+.talk .qa > div p{margin:0 0 1.8em} .talk .qa > div p:last-child{margin:0}
+.rules li{display:grid; grid-template-columns:56px minmax(0,2fr) minmax(0,3fr); gap:16px; padding:24px 0; border-top:1px solid var(--pline)}
+.rules,.news{list-style:none; margin:32px 0 0; padding:0}
+.rules li > span{color:var(--acc-ink); font-size:var(--h3); line-height:1.2; font-variant-numeric:lining-nums tabular-nums}
+.rules h3,.rules p,.news h3{margin:0}
+.news li{display:grid; grid-template-columns:112px minmax(0,1fr) auto; gap:16px; align-items:baseline; padding:16px 0; border-top:1px solid var(--pline)}
+.ed table{width:100%; border-collapse:collapse; font-size:var(--small); line-height:1.4; font-variant-numeric:lining-nums tabular-nums; margin:0 0 16px}
+.ed th{text-align:left; font-weight:600; border-bottom:1px solid var(--pfg)}
+.ed :is(th,td){padding:12px 16px 12px 0; vertical-align:baseline}
+.ed td{border-bottom:1px solid var(--pline)}
+.ed :is(th,td):not(:first-child){text-align:right}
+.ed :is(th,td):last-child{padding-right:0}
+.ed sup{font-size:.75em; line-height:0}
+@container ed (max-width:620px){
+  .mag .cols,.talk .qa{grid-template-columns:minmax(0,1fr)} .mag .run{columns:1}
+  .rules li{grid-template-columns:36px minmax(0,1fr)} .rules li p{grid-column:2}
+  .news li{grid-template-columns:minmax(0,1fr); gap:4px}
+  .ed .x{display:none}
+}
 
-.mob{display:flex; flex-wrap:wrap; justify-content:center; gap:24px; padding:40px 24px 140px}
-.phone{width:340px; max-width:100%; height:690px; border:1px solid var(--pline); border-radius:28px; overflow:hidden; display:flex; flex-direction:column; --base:16px}
-.phone .bar{display:flex; justify-content:space-between; padding:12px 24px 8px; font-size:12px; color:var(--pdim)}
-.phone .scr{flex:1; overflow:hidden; padding:16px 24px; font-size:var(--base); --h1:calc(var(--base)*2.058)}
-.phone .scr .kick{font-size:12px; color:var(--acc-ink); font-weight:600; margin:0 0 12px}
-.phone h1{font-size:var(--h1); margin:0 0 12px}
-.phone .deck{font-size:calc(var(--base)*1.125); color:var(--pmid); margin:0 0 16px; line-height:1.4}
-.phone p{margin:0 0 .9em}
-.phone .card{border:1px solid var(--pline); border-radius:14px; padding:16px; margin-bottom:12px}
-.phone .card h3{font-size:calc(var(--base)*1.272); margin:0 0 8px}
-.phone .card p{font-size:14px; color:var(--pmid); margin:0}
-.phone .cta{display:block; text-align:center; background:var(--pfg); color:var(--paper); border-radius:12px; padding:12px; margin-top:16px; font-weight:600}
+/* Mobile: seven invented products, each one a different job for the pair. Everything drawn here is a sample
+   with fixed sizes, set only in the pair's two fonts; colour is the pair's */
+body[data-theme="dark"]{--scr:#141414; --card:#1c1c1c; --hair:#2b2b2b; --inv:#f2f2f2; --inv-card:#fff; --inv-fg:#171717; --inv-mid:#4d4d4d; --inv-hair:#dcdcdc}
+body[data-theme="light"]{--scr:#f2f2f2; --card:#fff; --hair:#e5e5e5; --inv:#141414; --inv-card:#222; --inv-fg:#ededed; --inv-mid:#b5b5b5; --inv-hair:#3a3a3a}
+.mob{display:flex; flex-wrap:wrap; justify-content:center; gap:40px 28px; padding:88px 24px 140px}
+.phone{position:relative; flex:0 0 auto; width:330px; max-width:100%; height:694px; padding:9px; background:#0a0a0a; border-radius:52px;
+  box-shadow:inset 0 0 0 1px #5a5a5a, inset 0 0 0 3px #1f1f1f, 0 24px 48px -24px rgba(0,0,0,.45)}
+.phone::before,.phone::after{content:""; position:absolute; width:3px; background:#4a4a4a; border-radius:2px}
+.phone::before{left:-2px; top:132px; height:44px; box-shadow:0 58px 0 #4a4a4a}
+.phone::after{right:-2px; top:158px; height:72px}
+.ui{position:relative; height:100%; border-radius:43px; overflow:hidden; display:flex; flex-direction:column; background:var(--scr); font-size:15px; line-height:1.35}
+.ui::before{content:""; position:absolute; z-index:3; top:10px; left:50%; translate:-50% 0; width:86px; height:25px; border-radius:99px; background:#000}
+.ui :is(h1,h2,h3,p,ul){margin:0; padding:0; list-style:none}
+.ui h1{font-size:27px; font-variant-numeric:lining-nums}
+.ui h2{font-size:18px}
+.ui h3{font-size:15px; font-weight:600}
+.ui .rd{line-height:var(--blh); color:var(--pmid); font-size:14.5px}
+.ui .m{font-size:12.5px; color:var(--pdim)}
+.ui .n{font-variant-numeric:lining-nums tabular-nums}
+.ui .el{overflow:hidden; text-overflow:ellipsis; white-space:nowrap; min-width:0}
+.ui svg{display:block; flex:0 0 auto; width:19px; height:19px; fill:none; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round}
+.st{flex:0 0 46px; display:flex; align-items:center; justify-content:space-between; padding:0 24px 0 30px; font-size:14px; font-weight:600}
+.st svg{width:58px; height:13px; fill:currentColor; stroke:none}
+.bd{flex:1; min-height:0; overflow:hidden; padding:8px 16px 0; display:flex; flex-direction:column; gap:14px}
+.rw{display:flex; align-items:center; gap:10px}
+.rw > .g{flex:1; min-width:0}
+.ci{width:38px; height:38px; flex:0 0 auto; border-radius:50%; display:grid; place-items:center; background:var(--card)}
+.av{width:24px; height:24px; flex:0 0 auto; border-radius:50%; display:grid; place-items:center; font-size:10px; font-weight:600; background:var(--hair); color:var(--pfg)}
+.av.on{background:var(--acc); color:var(--on-acc)}
+.avs{display:flex} .avs .av + .av{margin-left:-6px}
+.cd{background:var(--card); border-radius:20px; padding:14px}
+.pl{display:flex; align-items:center; justify-content:center; gap:8px; min-height:34px; border-radius:99px; padding:0 14px; font-size:13px; font-weight:600; background:var(--pfg); color:var(--paper); width:fit-content; white-space:nowrap}
+.pl.q{background:var(--card); color:var(--pfg)}
+.pl.a{background:var(--acc); color:var(--on-acc)}
+.pl.w{width:100%; min-height:48px; font-size:15px}
+.ft{position:absolute; left:0; right:0; bottom:0; padding:36px 16px 24px; display:flex; align-items:center; gap:8px; background:linear-gradient(transparent, var(--scr) 45%)}
+.ft .bar{flex:1; display:flex; justify-content:space-around; align-items:center; height:52px; border-radius:99px; background:var(--card); box-shadow:0 0 0 1px var(--hair); color:var(--pdim)}
+.ft .bar .on{color:var(--pfg)}
+.ft .ci{width:52px; height:52px; background:var(--pfg); color:var(--paper)}
+.ui::after{content:""; position:absolute; z-index:3; bottom:7px; left:50%; translate:-50% 0; width:108px; height:4px; border-radius:9px; background:var(--pfg)}
+.dots{display:grid; grid-template-columns:repeat(8,7px); gap:4px}
+.dots i{width:7px; height:7px; border-radius:50%; background:var(--hair)} .dots i.on{background:var(--acc)}
+.bars{display:flex; align-items:flex-end; gap:4px; height:30px} .ui .bars i{flex:1; border-radius:3px; background:var(--hair)} .ui .bars i.on{background:var(--acc)}
+.pg{height:6px; border-radius:9px; background:linear-gradient(90deg, var(--acc) 68%, var(--hair) 68%)}
+.two{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px}
+.ck{width:18px; height:18px; flex:0 0 auto; border-radius:50%; border:1.6px solid var(--pdim)}
+.ck.half{border-color:var(--acc-ink); background:linear-gradient(90deg, var(--acc-ink) 50%, transparent 50%); background-clip:content-box; padding:2px}
+.ck.on{background:var(--acc); border-color:var(--acc)}
+.wk{display:grid; grid-template-columns:repeat(7,1fr); text-align:center; gap:2px}
+.wk div{padding:8px 0; border-radius:14px; display:grid; gap:4px; font-size:15px; font-weight:600}
+.wk .on{background:var(--pfg); color:var(--paper)} .wk .on span{color:inherit}
+.hr{display:grid; grid-template-columns:38px minmax(0,1fr); gap:8px; min-height:44px}
+.hr > div{border-top:1px solid var(--hair); padding:6px 0 10px}
+.ev{border-radius:16px; background:var(--card); padding:12px; display:grid; gap:8px}
+.ev.a{background:var(--acc); color:var(--on-acc)} .ev.a .m{color:inherit}
+.ui.tint{--scr:color-mix(in srgb, var(--acc) 13%, var(--paper))}
+.tint h1{font-size:37px; letter-spacing:calc(var(--hls) - .015em)} .tint h1 span{color:var(--pmid)}
+.tint li{display:grid; grid-template-columns:30px minmax(0,1fr); gap:4px; padding:12px 0; border-top:1px solid color-mix(in srgb, var(--pfg) 18%, transparent)}
+.tint li h3{font-family:var(--hf); font-weight:var(--hw); font-size:18px; line-height:1.2; margin-bottom:4px}
+.tint .lk{color:var(--pfg); font-weight:600; font-size:13px; text-decoration:underline; text-underline-offset:3px; display:inline-block; margin-top:6px}
+.ui.bank{background:linear-gradient(var(--acc) 60%, var(--scr) 60%); color:var(--on-acc)} .bank .m{color:inherit}
+.bank .big{font-size:42px; letter-spacing:calc(var(--hls) - .01em)}
+.bank .ac{display:grid; grid-template-columns:repeat(4,1fr); text-align:center; font-size:12px} .bank .ac .ci{margin:0 auto 6px; width:46px; height:46px; background:var(--on-acc); color:var(--acc)}
+.bank .low{flex:1; margin:4px -16px 0; padding:18px 16px 0; border-radius:26px 26px 0 0; background:var(--scr); color:var(--pfg); display:flex; flex-direction:column; gap:15px} .bank .low .m{color:var(--pdim)}
+.tasks .bd{gap:0} .tasks .sc{padding:14px 0 6px; font-size:12.5px; color:var(--pdim); display:flex; justify-content:space-between} .tasks .rw{padding:9px 0; border-top:1px solid var(--hair)}
+.shop .pic{flex:0 0 268px; margin-top:-46px; background:var(--card); display:grid; place-items:end center} .shop .pic svg{width:190px; height:222px; stroke:none}
+.shop .top{position:absolute; z-index:2; top:50px; left:16px; right:16px; display:flex; justify-content:space-between} .shop .top .ci{background:var(--scr)}
+.shop .st{z-index:2} .shop .bd{padding-top:16px; gap:12px}
+.shop .ft{border-top:1px solid var(--hair); background:var(--scr); padding-top:12px}
+.ui.inv{--scr:var(--inv); --card:var(--inv-card); --pfg:var(--inv-fg); --pmid:var(--inv-mid); --pdim:var(--inv-mid); --hair:var(--inv-hair); color:var(--pfg)}
+.inv .bd{padding:4px 20px 0; gap:16px} .inv h1{font-size:31px; text-align:center} .inv .c{text-align:center}
+.inv .ok{width:22px; height:22px; border-radius:50%; background:var(--acc); color:var(--on-acc); display:grid; place-items:center; flex:0 0 auto} .inv .ok svg{width:12px; height:12px; stroke-width:2.2}
+.pn{border-radius:18px; padding:14px 16px; background:var(--card); box-shadow:inset 0 0 0 1px var(--hair)} .pn.on{box-shadow:inset 0 0 0 2px var(--acc)}
+.pn .pl{min-height:22px; padding:0 9px; font-size:11.5px}
 
-.sizes{max-width:980px; margin:0 auto; padding:56px 40px 140px; display:flex; flex-direction:column; gap:44px}
-.sizes .sh{font-size:13px; color:var(--pdim); margin:0 0 16px; font-family:var(--ui)}
-.sizes .sh b{color:var(--pfg); font-weight:600}
-.ladder > div{display:grid; grid-template-columns:120px 1fr; align-items:baseline; gap:16px; padding:12px 0; border-top:1px solid var(--pline)}
-.ladder span.k{font:12px var(--ui); color:var(--pdim); font-variant-numeric:tabular-nums}
-.ladder .s{white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
-.glyphs{font-size:30px; line-height:1.35; word-break:break-all}
+/* System: the pair written down as a type spec, the way design systems do it: roles, then weights, then use */
+.sizes{container:sizes / inline-size; max-width:1040px; margin:0 auto; padding:56px 40px 140px}
+.sizes > section{padding:0 0 64px}
+.sizes h2.g{font:600 20px/1.3 var(--ui); margin:0 0 4px}
+.sizes p.sh{margin:0 0 20px}
+.rows > div{display:grid; grid-template-columns:176px minmax(0,1fr); align-items:baseline; gap:8px 24px; padding:16px 0; border-top:1px solid var(--pline)}
+.k{font:12px/1.5 var(--ui); color:var(--pdim); font-variant-numeric:tabular-nums}
+.k [data-spec]{white-space:pre-line}
+.k b{display:block; font-size:13px; font-weight:600; color:var(--pfg)}
+.rows .s{overflow-wrap:anywhere; min-width:0}
+.rows .no{color:var(--pdim)}
+.sizes{font-synthesis:none} /* never fake a weight the font does not have */
+.glyphs{font-size:30px; line-height:1.35; overflow-wrap:anywhere; margin:0}
 .three{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:24px}
 .three p{margin:8px 0 0}
+.figs{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px} .figs .f{border-top:1px solid var(--pline); padding-top:12px; text-align:right; font-size:22px; line-height:1.5}
+.figs .f .k{text-align:left; display:block}
+.use > div{border:1px solid var(--pline); border-radius:16px; padding:24px; min-width:0; display:flex; flex-direction:column; align-items:flex-start; gap:12px}
+.use :is(h3,p){margin:0} .use .fl{width:100%; border:1px solid var(--pdim); border-radius:12px; padding:10px 14px}
+.use .bt{background:var(--pfg); color:var(--paper); border-radius:99px; padding:10px 18px; margin-top:auto}
+.lb{font-size:14px; font-weight:600; line-height:1.3}
+@container sizes (max-width:700px){ .rows > div{grid-template-columns:minmax(0,1fr)} .three,.figs{grid-template-columns:minmax(0,1fr)} .sizes .wide{display:none} } /* three line lengths need the room */
 
 /* Brand: a wall of posters for one brand. Artwork keeps its own paper in both themes; only the pair's two
    typefaces are used, and the pair colour only as a solid shape, a full sheet, or type on black.
@@ -209,7 +325,7 @@ body[data-compare="on"] .sheet .tag{display:flex}
 
 /* ── shells ──────────────────────────────────────── */
 .app{height:100dvh; display:grid}
-.float{position:fixed; z-index:50; background:var(--raised); border:1px solid var(--line); border-radius:16px; box-shadow:var(--shadow)}
+.float{position:fixed; z-index:50; background:var(--raised); border:0; border-radius:var(--r-float); box-shadow:var(--soft)}
 
 /* L2 (picked): the canvas is the sheet and fills the screen. Surfaces only for floating UI:
    the pair card (logo on top) top left, Feedback + Share top right, views + light toggle bottom centre. */
@@ -222,16 +338,16 @@ body[data-layout="l2"][data-compare="on"] .sheet.active{box-shadow:none}
 body[data-layout="l2"] .sheet .tag{position:static; display:none; background:none; backdrop-filter:none; border:0; padding:72px 40px 0}
 body[data-layout="l2"][data-compare="on"] .sheet .tag{display:flex}
 body[data-layout="l2"][data-compare="on"] .sheet.active .tag b::after{content:" · editing"; color:var(--pdim); font-weight:400}
-body[data-layout="l2"] .sheet .ed{padding-top:88px}
-body[data-layout="l2"][data-compare="on"] .sheet :is(.ed,.brand){padding-top:32px}
+body[data-layout="l2"] .sheet :is(.ed,.mob,.sizes){padding-top:88px}
+body[data-layout="l2"][data-compare="on"] .sheet :is(.ed,.mob,.sizes,.brand){padding-top:32px}
 /* content is centred in the space between the open side panel and the right edge;
    with the panel collapsed it centres on the whole screen */
 @media (min-width:721px){ body[data-layout="l2"]:not([data-min="on"]) .stage{padding-left:332px} }
-body[data-layout="l2"][data-compare="on"] .sheet :is(.ed,.mob,.sizes,.brand){padding-left:40px}
+body[data-layout="l2"][data-compare="on"] .sheet :is(.ed,.sizes,.brand){padding-left:40px}
 .tclogo{width:24px; height:24px; flex:0 0 auto; fill:currentColor} /* 24 grid at 1:1, one colour: colour means pair A or B */
 .brandrow{display:flex; align-items:center; gap:8px}
 .brandrow .sp{flex:1}
-.l2card{top:16px; left:16px; width:300px; padding:16px; display:flex; flex-direction:column; gap:16px; max-height:calc(100dvh - 32px); overflow-y:auto}
+.l2card{top:16px; left:16px; width:300px; padding:16px; display:flex; flex-direction:column; gap:16px; max-height:calc(100dvh - 32px); overflow-y:auto; scroll-padding-bottom:120px} /* so a focused control never stops behind the sticky buttons */
 .l2card .viewsec{display:flex; flex-direction:column; gap:8px}
 .l2card .viewsec .lbl{font-weight:600; font-size:13px}
 .vseg{position:relative; isolation:isolate}
@@ -243,49 +359,47 @@ body[data-layout="l2"][data-compare="on"] .sheet :is(.ed,.mob,.sizes,.brand){pad
 .l2card .sechd .sp{flex:1}
 .l2card .acts{display:flex; flex-direction:column; gap:8px; position:sticky; bottom:-16px; margin:0 -16px -16px; padding:12px 16px 16px; background:var(--raised); border-top:1px solid var(--line-soft)}
 .l2card .acts .btn{justify-content:center}
-.l2min{top:16px; left:16px; height:48px; padding:4px 4px 4px 12px; display:flex; align-items:center; gap:8px; border-radius:999px; max-width:calc(100vw - 280px)}
+.l2min{top:16px; left:16px; height:52px; padding:8px 8px 8px 16px; display:flex; align-items:center; gap:8px; border-radius:var(--r-ctl); max-width:calc(100vw - 280px)}
 .l2min .txt{font-size:13px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; color:var(--fg-mid)}
 .l2min .txt b{font-weight:650}
 .l2min .vdiv{width:1px; align-self:stretch; margin:4px; background:var(--line-soft)}
-.l2acts{top:16px; right:16px; height:48px; align-items:center; padding:4px; display:flex; gap:4px; border-radius:14px}
+.l2acts{top:16px; right:16px; height:52px; align-items:center; padding:8px; display:flex; gap:8px; border-radius:var(--r-ctl)}
 
 /* ── phone: top bar, sheet, bottom bar ── */
 @media (max-width:720px){
+  body{--ctl:44px}
+  .picker .cats button{min-height:36px}
   body .app{grid-template:auto 1fr auto / 1fr !important; padding:0 !important}
   .float, .l2col, .l3rail{display:none !important}
   .ptop{display:flex !important; flex-direction:column; gap:12px; padding:12px 12px}
   .ptop .r{display:flex; align-items:center; gap:8px}
   .ptop .r .sp{flex:1}
   .ptop .seg{overflow-x:auto}
-  .ptop .seg button{min-height:36px}
+  .ptop .seg button{flex:1}
   .pop :is(input:not([type=range]),textarea){font-size:16px} /* below 16px iOS zooms the page on focus */
-  .pbot{display:flex !important; gap:8px; padding:8px 12px calc(8px + env(safe-area-inset-bottom)); border-top:1px solid var(--line-soft); background:var(--panel)}
-  .pbot .chip{flex:1 1 0; min-width:0; display:flex; flex-direction:column; align-items:flex-start; border:1px solid var(--line); background:var(--raised); border-radius:10px; padding:8px 12px}
+  .pbot{display:flex !important; gap:8px; padding:8px 12px calc(8px + env(safe-area-inset-bottom)); border-top:1px solid var(--line-soft); background:var(--raised)}
+  .pbot .chip{flex:1 1 0; min-width:0; display:flex; flex-direction:column; align-items:flex-start; border:1px solid transparent; background:var(--panel); border-radius:var(--r-ctl); padding:4px 16px}
   .pbot .chip small{color:var(--fg-dim); font-size:11px}
   .pbot .chip span{font-size:14px; max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
   .l2top, .l3top{display:none !important}
   body .stage{padding:0 8px !important; flex-direction:column; grid-area:auto !important}
   .ed{padding:32px 24px 60px}
-  .sheet .ed, .sheet :is(.mob,.sizes,.brand){padding-left:24px !important}
-  .three{grid-template-columns:1fr}
+  .sheet :is(.ed,.sizes,.brand){padding:32px 24px 60px !important}
   .brand{padding:24px 24px 60px}
-  .ladder > div{grid-template-columns:80px 1fr}
-  .psheet{position:fixed; left:8px; right:8px; bottom:calc(70px + env(safe-area-inset-bottom)); z-index:90; max-height:60dvh; overflow:auto; padding:16px; display:flex; flex-direction:column; gap:16px}
+  .sheet .mob{padding:24px 8px 60px !important}
+  .psheet > .face > .role{display:none}
+  .psheet{position:fixed; left:8px; right:8px; bottom:calc(70px + env(safe-area-inset-bottom)); z-index:90; max-height:60dvh; overflow:auto; padding:16px; display:flex; flex-direction:column; gap:8px}
 }
 .ptop,.pbot{display:none}
 /* ── soft shading and micro-interactions (layout 2) ── */
-body[data-layout="l2"] .float{background:var(--glass); -webkit-backdrop-filter:blur(14px) saturate(1.2); backdrop-filter:blur(14px) saturate(1.2);
-  border:0; box-shadow:var(--soft), var(--hi)}
-body[data-layout="l2"] .btn{transition:background .16s var(--ease), border-color .16s var(--ease), box-shadow .16s var(--ease), translate .16s var(--ease), scale .12s var(--ease)}
+body[data-layout="l2"] .btn{transition:background .16s var(--ease), opacity .16s var(--ease), translate .16s var(--ease), scale .12s var(--ease)}
 body[data-layout="l2"] .btn:hover{translate:0 -1px}
 body[data-layout="l2"] .btn:active{translate:0 0; scale:.96}
-body[data-layout="l2"] .btn.solid{box-shadow:0 1px 2px rgba(0,0,0,.25), var(--hi)}
-body[data-layout="l2"] .btn.solid:hover{box-shadow:var(--soft-hover)}
-body[data-layout="l2"] .pick > button{transition:border-color .16s var(--ease), box-shadow .16s var(--ease), background .16s}
-body[data-layout="l2"] .pick > button:hover{border-color:var(--fg-dim); box-shadow:0 2px 8px -2px rgba(0,0,0,.25)}
-body[data-layout="l2"] .pick > button[aria-expanded="true"]{border-color:var(--fg); box-shadow:0 0 0 3px color-mix(in srgb, var(--fg) 14%, transparent)}
-body[data-layout="l2"] .addcmp{transition:border-color .16s, color .16s, background .16s}
-body[data-layout="l2"] .addcmp:hover{background:color-mix(in srgb, var(--fg) 6%, transparent); border-color:var(--fg-mid)}
+body[data-layout="l2"] .btn.solid:hover{background:var(--solid); opacity:.88}
+body[data-layout="l2"] .pick > button{transition:background .16s var(--ease), box-shadow .16s var(--ease)}
+body[data-layout="l2"] .pick > button:hover{background:var(--panel-hover)}
+body[data-layout="l2"] .pick > button[aria-expanded="true"]{background:var(--panel-hover); box-shadow:0 0 0 1.5px var(--fg-dim)}
+body[data-layout="l2"] .addcmp{transition:color .16s, background .16s}
 /* slider: filled track in the pair colour, thumb grows while you hold it */
 body[data-layout="l2"] input[type=range]::-webkit-slider-runnable-track{background:linear-gradient(90deg, var(--fg) 0 var(--pct,50%), var(--line) var(--pct,50%) 100%)}
 body[data-layout="l2"] input[type=range]::-moz-range-progress{height:3px; background:var(--fg); border-radius:2px}
@@ -295,17 +409,17 @@ body[data-layout="l2"] input[type=range]:active::-webkit-slider-thumb{scale:1.3;
 body[data-layout="l2"] .slider output.tick{animation:tick .3s var(--ease)}
 @keyframes tick{from{opacity:.35}}
 /* views: one pill that slides to the selected view */
-body[data-layout="l2"] .vseg .ind{position:absolute; z-index:-1; top:2px; bottom:2px; left:0; border-radius:999px; background:var(--solid);
-  box-shadow:0 1px 3px rgba(0,0,0,.3); transition:translate .28s cubic-bezier(.3,1.2,.4,1), width .28s cubic-bezier(.3,1.2,.4,1)}
+body[data-layout="l2"] .vseg .ind{position:absolute; z-index:-1; top:2px; bottom:2px; left:0; border-radius:var(--r-ctl); background:var(--on);
+  box-shadow:var(--lift); transition:translate .28s cubic-bezier(.3,1.2,.4,1), width .28s cubic-bezier(.3,1.2,.4,1)}
 body[data-layout="l2"] .vseg button{position:relative; transition:color .2s var(--ease)}
-body[data-layout="l2"] .vseg button[aria-pressed="true"]{background:transparent !important; color:var(--on-solid); box-shadow:none}
+body[data-layout="l2"] .vseg button[aria-pressed="true"]{background:transparent !important; color:var(--fg); box-shadow:none}
 /* entrances */
-body[data-layout="l2"] .l2card{animation:cardIn .26s var(--ease); transform-origin:24px 24px}
-body[data-layout="l2"] .l2min{animation:cardIn .22s var(--ease); transform-origin:24px 24px}
+body[data-layout="l2"] .app.enter .l2card{animation:cardIn .26s var(--ease); transform-origin:24px 24px}
+body[data-layout="l2"] .app.enter .l2min{animation:cardIn .22s var(--ease); transform-origin:24px 24px}
 @keyframes cardIn{from{opacity:0; scale:.96}}
 body[data-layout="l2"] .pairsec.new{animation:secIn .32s var(--ease)}
 @keyframes secIn{from{opacity:0; translate:0 -8px}}
-body[data-layout="l2"] .pop{animation:popIn2 .18s var(--ease); transform-origin:top left; box-shadow:var(--soft), var(--hi); border:0}
+body[data-layout="l2"] .pop{animation:popIn2 .18s var(--ease); transform-origin:var(--from, top left); }
 @keyframes popIn2{from{opacity:0; scale:.97; translate:0 4px}}
 body[data-layout="l2"] .stage.swap .sheet{animation:swap .34s var(--ease)}
 @keyframes swap{from{opacity:.35; filter:blur(2px)}}
@@ -398,11 +512,11 @@ function queuePreview(name){
 }
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) queuePreview(e.target.dataset.font); }), { rootMargin:"120px" });
 const PAIRS = PRESETS.map(p => [p.d, p.dw, p.b, p.bw]);
-const VIEWS = [["editorial","Editorial"],["mobile","Mobile"],["sizes","Sizes"],["brand","Posters"]]; // key stays "brand" so old share links open
+const VIEWS = [["mobile","Mobile"],["sizes","System"],["editorial","Editorial"],["brand","Posters"]]; // keys "sizes" and "brand" stay so old share links open
 
 const face = (fam, w) => ({ fam, w, ls:0, lh:null });
 const pair = p => ({ h:{...face(p[0],p[1]), lh:1.1}, b:{...face(p[2],p[3]), lh:1.6} });
-const S = { pairs:[pair(PAIRS[0])], active:0, compare:false, view:"editorial", theme:"dark", layout:"l2", min:false };
+const S = { pairs:[pair(PAIRS[0])], active:0, compare:false, view:"editorial", theme:"dark", layout:"l2", min:false, more:{} };
 
 /* ── helpers ────────────────────────────────────── */
 const $ = (s, r=document) => r.querySelector(s);
@@ -435,31 +549,140 @@ const C = {
   stats:[["Elevation","2,600 m"],["Daylight, all year","≈ 12 h"],["Cold chain","2 °C"],["Cut to vase","96 h"]],
   glyphs:"Aa Bb Cc Gg Qq Rr ß & fi fl ffi 0123456789 áéíóú ñ ¿? ¡! “ ” € $ %"
 };
+/* Editorial: the article, then five more layouts a magazine or a brand site needs */
+function editorialHTML(){
+  const lab = t => `<p class="sh">${t}</p>`;
+  return `<div class="ed">
+  <section class="t"><div class="art">${lab("Article")}
+    <p class="kick">${C.kick}</p><h1 class="h">${C.h1}</h1><p class="deck">${C.deck}</p><p class="by">${C.by}</p>
+    <p>${C.p1}</p><p>${C.p2}</p><h2 class="h">${C.h2}</h2><p>${C.p3}</p>
+    <blockquote>${C.quote}</blockquote>
+    <div class="stats">${C.stats.map(([k,v]) => `<div><span>${k}</span><b>${v}</b></div>`).join("")}</div></div></section>
+  <section class="t mag">${lab("Magazine opening")}
+    <h2 class="h">Miami before the petals open</h2>
+    <div class="cols"><p class="meta">Words by Sebastián Muñoz<br>Issue 14, February</p><div class="run">
+      <p>The truck leaves at nine, and nobody on it talks about flowers. They talk about the road, the queue at the airport and the needle on the thermometer, which has to stay close to two.</p>
+      <p>By the time the city wakes up, eleven thousand stems are standing in the dark of a cargo hold. They were in the ground yesterday. Tomorrow someone will buy them on the way home, without asking where they slept.</p></div></div></section>
+  <section class="t talk">${lab("Interview")}
+    <h2 class="h">“The cold does most of the work”</h2>
+    <div class="qa"><p class="meta">Marta Rincón has run the packing room at Sabana Rosa for nineteen years.</p><div>
+      <h3 class="h">What do you look at first?</h3><p>The neck, just under the flower. If it is firm, the rose will travel. If it bends in my hand, it stays in Bogotá and we sell it this afternoon.</p>
+      <h3 class="h">Has the job changed?</h3><p>We used to count by eye. Now a camera does it, and it is faster than me. But it still cannot tell when a box was packed by someone in a bad mood.</p>
+      <h3 class="h">And at home, do you buy flowers?</h3><p>Never. I would check the neck.</p></div></div></section>
+  <section class="t">${lab("Numbered list")}
+    <h2 class="h">Four rules of the packing room</h2>
+    <ol class="rules">${[["Cut in the dark","A stem cut before sunrise holds more water and starts its trip already cold."],["Never stop the cold","From the bed to the plane, no door stays open for more than forty seconds."],["Count twice, close once","A box that is opened again loses an hour. An hour is a day in the vase."],["Say where it came from","Every box carries the name of the greenhouse and of the person who packed it."]].map(([a,b],n) => `<li><span class="h">${n+1}</span><h3 class="h">${a}</h3><p>${b}</p></li>`).join("")}</ol></section>
+  <section class="t">${lab("Story index")}
+    <h2 class="h">More from the savanna</h2>
+    <ul class="news">${[["12 February","The night shift that saves Valentine's Day","9 min"],["3 February","Why red still sells more than every other colour","6 min"],["21 January","A greenhouse with no heating, and no need for it","11 min"],["8 January","What happens to the roses that stay","5 min"]].map(([d,h,m]) => `<li><span class="meta">${d}</span><h3 class="h">${h}</h3><span class="meta">${m}</span></li>`).join("")}</ul></section>
+  <section class="t">${lab("Data table")}
+    <h2 class="h">One morning, by variety</h2>
+    <table><thead><tr><th>Variety</th><th>Stems</th><th class="x">Length</th><th class="x">Cut at</th><th>Price<sup>1</sup></th></tr></thead><tbody>${[["Freedom","1,200","60 cm","04:40","$0.42"],["Explorer","860","50 cm","05:10","$0.38"],["Mondial","430","70 cm","05:35","$0.51"],["Vendela","1,115","60 cm","06:05","$0.44"]].map(r => `<tr>${r.map((c,n) => `<td${n === 2 || n === 3 ? ' class="x"' : ""}>${c}</td>`).join("")}</tr>`).join("")}</tbody></table>
+    <p class="meta">1. Per stem, at the farm gate. Air cargo is not included.</p></section></div>`;
+}
+
+/* Mobile: seven invented products. Layouts studied on Mobbin, content and drawing are ours */
+const mi = d => `<svg viewBox="0 0 20 20" aria-hidden="true"><path d="${d}"/></svg>`;
+const MI = {
+  back:mi("M12 4l-6 6 6 6"), plus:mi("M10 4v12M4 10h12"), bell:mi("M5 13V9a5 5 0 0110 0v4l1.2 1.6H3.8zM8.4 17h3.2"), cal:mi("M3.5 5h13v11.5h-13zM3.5 8.5h13M7 3v3M13 3v3"),
+  find:mi("M9 14.5a5.5 5.5 0 100-11 5.5 5.5 0 000 11zM13 13l4 4"), home:mi("M3.5 9L10 3.5 16.5 9v7.5h-13z"), list:mi("M4 5.5h12M4 10h12M4 14.5h8"), user:mi("M10 10a3 3 0 100-6 3 3 0 000 6zM4 16.5c.8-3 3-4 6-4s5.2 1 6 4"),
+  up:mi("M10 16V4M5 9l5-5 5 5"), down:mi("M10 4v12M5 11l5 5 5-5"), swap:mi("M4 7h11l-3-3M16 13H5l3 3"), more:mi("M5 10h.01M10 10h.01M15 10h.01"), heart:mi("M10 16.5S3.5 12.7 3.5 8.2A3.4 3.4 0 0110 6.8a3.4 3.4 0 016.5 1.4c0 4.5-6.5 8.3-6.5 8.3z"), x:mi("M5 5l10 10M15 5L5 15"), ok:mi("M4 10.5l4 4 8-9")
+};
+function mobileHTML(){
+  const st = `<div class="st"><span class="n">9:41</span><svg viewBox="0 0 58 13" aria-hidden="true"><path d="M0 9h3v3H0zM4.5 6.5h3V12h-3zM9 4h3v8H9zM13.5 1h3v11h-3z"/><path d="M27 11.8l2.2-2.500a3.300 3.300 0 00-4.400 0zM27 5.200c1.900 0 3.600.7 4.900 1.900l1.300-1.500a9.300 9.300 0 00-12.400 0l1.300 1.500A7.200 7.200 0 0127 5.200z"/><path fill-rule="evenodd" d="M40 1h13a3 3 0 013 3v5a3 3 0 01-3 3H40a3 3 0 01-3-3V4a3 3 0 013-3zm0 1.200A1.800 1.800 0 0038.200 4v5a1.800 1.800 0 001.800 1.800h13A1.800 1.800 0 0054.800 9V4A1.800 1.800 0 0053 2.200zM40.500 3.300h12a1.200 1.200 0 011.200 1.200v4a1.200 1.200 0 01-1.200 1.200h-12a1.200 1.200 0 01-1.200-1.200v-4a1.200 1.200 0 011.200-1.200z"/></svg></div>`;
+  const ph = (name, cls, html) => `<div class="phone" role="group" aria-label="${name}"><div class="ui t ${cls}">${st}${html}</div></div>`;
+  const av = (t, on) => `<span class="av${on ? " on" : ""}">${t}</span>`;
+  const heights = [2,3,3,5,4,1,2,4];
+  const dots = [4,3,2,1,0].map(r => heights.map(h => `<i${h > r ? ' class="on"' : ""}></i>`).join("")).join("");
+  return `<div class="mob">
+  ${ph("Home dashboard", "", `<div class="bd">
+    <div class="rw"><h1 class="h g">Good morning, Elena</h1><span class="ci">${MI.bell}</span></div>
+    <div class="pl q w" style="justify-content:flex-start; font-weight:inherit; min-height:42px; color:var(--pdim)">${MI.find}Search projects</div>
+    <div class="cd rw"><div class="g"><p class="m">Focus this week</p><p class="h n" style="font-size:25px; margin:2px 0 10px">31 h 40 m</p><span class="pl">See report</span></div><div class="dots" aria-hidden="true">${dots}</div></div>
+    <div class="rw"><h2 class="h g">Projects</h2><span class="m">See all</span></div>
+    <div class="two"><div class="cd"><h3 class="el">Brand refresh</h3><p class="m" style="margin-bottom:12px">12 tasks left</p><div class="bars" aria-hidden="true"><i style="height:40%"></i><i style="height:62%"></i><i style="height:50%"></i><i class="on" style="height:100%"></i><i style="height:70%"></i></div></div>
+    <div class="cd"><h3 class="el">Spring issue</h3><p class="m" style="margin-bottom:12px">Due 24 October</p><p class="h n" style="font-size:20px; margin-bottom:4px">68%</p><div class="pg"></div></div></div>
+    <h2 class="h">Today</h2>
+    <div class="rw"><span class="ck half"></span><div class="g"><h3 class="el">Choose the final photos</h3><p class="m">In progress, until 11:30</p></div>${av("JR", 1)}</div>
+    <div class="rw"><span class="ck"></span><div class="g"><h3 class="el">Call the printer</h3><p class="m">14:00</p></div>${av("EM")}</div></div>
+    <div class="ft"><div class="bar"><span class="on">${MI.home}</span><span>${MI.cal}</span><span>${MI.list}</span><span>${MI.user}</span></div><span class="ci">${MI.plus}</span></div>`)}
+  ${ph("Schedule", "", `<div class="bd">
+    <div class="rw"><span class="ci">${MI.back}</span><h2 class="h g" style="text-align:center">Schedule</h2><span class="ci">${MI.plus}</span></div>
+    <div class="rw"><h1 class="h g">October</h1><span class="m">4 events today</span></div>
+    <div class="wk n">${[["Mon",5],["Tue",6],["Wed",7],["Thu",8],["Fri",9],["Sat",10],["Sun",11]].map(([d,n]) => `<div${n === 7 ? ' class="on"' : ""}><span class="m" style="font-weight:400; font-size:11.5px">${d}</span>${n}</div>`).join("")}</div>
+    <div><div class="hr"><span class="m n">09:00</span><div><div class="ev"><div class="rw"><h3 class="g el">Design review</h3><span class="avs">${av("JR")}${av("EM", 1)}</span></div><p class="m n">09:00 to 10:15</p></div></div></div>
+    <div class="hr"><span class="m n">10:00</span><div></div></div>
+    <div class="hr"><span class="m n">11:00</span><div><div class="ev a"><div class="rw"><h3 class="g el">Launch rehearsal</h3></div><p style="font-size:13.5px">Bring the printed boards. We walk through the story twice.</p><p class="m n">11:00 to 12:30, Room 4</p></div></div></div>
+    <div class="hr"><span class="m n">13:00</span><div><div class="ev"><div class="rw"><h3 class="g el">Lunch with Tomás</h3></div><p class="m n">13:00 to 14:00</p></div></div></div>
+    <div class="hr"><span class="m n">14:00</span><div><div class="ev"><div class="rw"><h3 class="g el">Send files to print</h3></div><p class="m n">14:00 to 14:30</p></div></div></div></div></div>`)}
+  ${ph("Numbered article", "tint", `<div class="bd" style="padding:16px 20px 0; gap:12px">
+    <p style="font-size:13px; font-weight:600">How we work</p>
+    <h1 class="h">Three habits <span>we never skip.</span></h1>
+    <p class="rd">Good work is mostly small things done every day. These are ours.</p>
+    <ul>${[["Show it early","A rough idea on Monday helps more than a perfect one on Friday.","See an example"],["Write it down","If a decision is not written, we will have to make it again.","Read our notes"],["Leave on time","Tired people draw boring things. Go home and come back curious.","How we plan"]].map(([a,b,c],n) => `<li><span class="n" style="font-size:13px; padding-top:3px">${n+1}</span><div><h3>${a}</h3><p class="rd">${b}</p><span class="lk">${c}</span></div></li>`).join("")}</ul></div>`)}
+  ${ph("Bank account", "bank", `<div class="bd">
+    <div class="rw"><span class="av" style="width:34px; height:34px; background:var(--on-acc); color:var(--acc)">EM</span><span class="g"></span>${MI.find}</div>
+    <div style="text-align:center; padding:8px 0 6px"><p style="font-size:13.5px">Everyday account</p><p class="h n big">$4,218.60</p><p class="n" style="font-size:13.5px">+$320.00 this month</p></div>
+    <div class="ac">${[["Add",MI.plus],["Send",MI.up],["Exchange",MI.swap],["More",MI.more]].map(([a,b]) => `<div><span class="ci">${b}</span><span>${a}</span></div>`).join("")}</div>
+    <div class="low"><div class="rw"><h2 class="h g">Activity</h2><span class="m">See all</span></div>
+    ${[["CB","Café Bruma","Today, 08:12","−$6.40"],["ML","Marta López","Yesterday, 19:30","+$120.00"],["MT","Metro, 10 trips","Yesterday, 07:48","−$14.50"],["LQ","Librería Quinta","5 October","−$38.90"],["WP","Water and power","3 October","−$72.15"]].map(([a,b,c,d]) => `<div class="rw"><span class="av" style="width:36px; height:36px; font-size:12px">${a}</span><div class="g"><h3 class="el">${b}</h3><p class="m n">${c}</p></div><span class="n" style="font-weight:600">${d}</span></div>`).join("")}</div></div>`)}
+  ${ph("Task list", "tasks", `<div class="bd">
+    <div class="rw" style="border:0; padding:0 0 10px"><span class="ci">${MI.back}</span><span class="g"></span><span class="ci">${MI.find}</span><span class="ci">${MI.more}</span></div>
+    <h1 class="h">Website</h1>
+    <div class="rw" style="border:0; padding:12px 0 2px; gap:6px"><span class="pl">All tasks</span><span class="pl q">Active</span><span class="pl q">Backlog</span></div>
+    ${[["In progress","half",[["Rewrite the pricing page","EM",1],["Fix the menu on small screens","JR",0]]],["To do","",[["Add alt text to every photo","TS",0],["Test the form with a real order","EM",1],["Choose a heading font","JR",0]]],["Done","on",[["Remove the old blog","TS",0],["Compress the cover video","JR",0]]]].map(([t,k,r]) => `<p class="sc"><span>${t}</span><span class="n">${r.length}</span></p>${r.map(([n,a,o]) => `<div class="rw"><span class="ck ${k}"></span><span class="g el">${n}</span>${av(a,o)}</div>`).join("")}`).join("")}</div>
+    <div class="ft"><div class="bar" style="justify-content:flex-start; padding:0 18px; font-size:14px">Add a task</div><span class="ci">${MI.plus}</span></div>`)}
+  ${ph("Product page", "shop", `<div class="pic" aria-hidden="true"><svg viewBox="0 0 190 222"><path d="M52 34h86l30 84H22z" fill="var(--acc)"/><path d="M90 118h10v78H90z" fill="var(--pfg)"/><path d="M52 222c0-16 18-26 43-26s43 10 43 26z" fill="var(--pfg)"/></svg></div>
+    <div class="top"><span class="ci">${MI.back}</span><span class="ci">${MI.heart}</span></div>
+    <div class="bd"><div><h1 class="h">Luna table lamp</h1><p class="m n" style="margin-top:4px">4.8 out of 5, 212 reviews</p></div>
+    <p class="rd">A linen shade and a solid base. Soft enough to read by, small enough for a crowded desk.</p>
+    <div class="rw"><h3 class="g">Height</h3><span class="m">Size guide</span></div>
+    <div class="rw n" style="gap:6px"><span class="pl q">28 cm</span><span class="pl">36 cm</span><span class="pl q">44 cm</span></div>
+    <div class="rw" style="border-top:1px solid var(--hair); padding-top:12px"><h3 class="g">Delivery</h3><span class="m">Free, arrives Friday</span></div></div>
+    <div class="ft"><div class="g" style="flex:1"><p class="m">Total</p><p class="h n" style="font-size:22px">$129.00</p></div><span class="pl a" style="min-height:48px; padding:0 24px; font-size:15px">Add to bag</span></div>`)}
+  ${ph("Plans and prices", "inv", `<div class="bd">
+    <div class="rw"><span class="g"></span><span class="ci">${MI.x}</span></div>
+    <h1 class="h">Read every story, all year</h1>
+    <p class="rd c">One plan for the magazine, the archive and the audio.</p>
+    <div style="display:grid; gap:10px">${["Every new issue, two days early","Twenty years of archive","Listen to any article"].map(x => `<div class="rw"><span class="ok">${MI.ok}</span><span class="g">${x}</span></div>`).join("")}</div>
+    <div style="display:grid; gap:10px"><div class="pn on"><div class="rw"><h3 class="g">Yearly</h3><span class="pl a">Save 30%</span></div><p class="n" style="margin-top:4px"><span class="h" style="font-size:23px">$58.80</span> <span class="m">a year</span></p></div>
+    <div class="pn"><h3>Monthly</h3><p class="n" style="margin-top:4px"><span class="h" style="font-size:23px">$7.00</span> <span class="m">a month</span></p></div></div>
+    <span class="pl a w">Try 7 days free</span><p class="m c">Cancel any time before 14 October.</p></div>`)}
+  </div>`;
+}
+
+/* System: every style with its role, size, line height, weight and spacing. The numbers are filled by applyVars,
+   so they follow the sliders */
+const SPEC = [
+  ["Headings", "Titles and short lines, in the heading font.", [["Display","h",4.236,0,0,"Cut before sunrise"],["Heading 1","h",2.618,0,0,C.h1],["Heading 2","h",1.618,0,0,"A crop measured in hours"],["Heading 3","h",1.272,0,0,"From the greenhouse to the cargo hold"]]],
+  ["Body", "Text people read, in the body font.", [["Body large","b",1.272,1.4,0,C.deck],["Body","b",1,0,0,C.p1],["Body small","b",.786,0,0,C.p2]]],
+  ["Labels", "Short text in buttons, fields and captions.", [["Button","b",14/18,1.3,600,"Book cargo space"],["Label","b",13/18,1.3,600,"Delivery address"],["Caption","b",12/18,1.4,0,"Photographed in Tocancipá, February"]]]
+];
+const hasWeight = (n, w) => { const f = fdata(n), ax = f.axes.find(x => x[0] === "wght"); return ax ? w >= ax[1] && w <= ax[2] : f.w.includes(w); };
+function specText(p, d){
+  const [r, x, lh, w] = d.split("|"), f = p[r], px = Math.round(18 * x * 10) / 10;
+  return `${px} / ${Math.round(px * (+lh || f.lh))} px\nWeight ${+w || f.w}, spacing ${+(+f.ls).toFixed(3)}`;
+}
+function sizesHTML(i){
+  const p = S.pairs[i], sec = (t, d, h, c = "") => `<section class="${c}"><h2 class="g">${t}</h2><p class="sh">${d}</p>${h}</section>`;
+  const cls = r => r === "h" ? "h" : "t";
+  return `<div class="sizes">
+  ${SPEC.map(([t, d, rows]) => sec(t, d, `<div class="rows">${rows.map(([n, r, x, lh, w, txt]) => `<div><span class="k"><b>${n}</b><span data-spec="${r}|${x}|${lh}|${w}"></span></span><span class="s ${cls(r)}" style="font-size:${18 * x}px${lh ? `; line-height:${lh}` : ""}${w ? `; font-weight:${w}` : ""}">${txt}</span></div>`).join("")}</div>`)).join("")}
+  ${["h","b"].map(r => sec(r === "h" ? "Heading weights" : "Body weights", `<b>${esc(p[r].fam)}</b>. Check the weight exists before you design with it.`, `<div class="rows">${[["Regular",400],["Medium",500],["Semibold",600],["Bold",700]].map(([n, w]) => { const ok = hasWeight(p[r].fam, w); return `<div><span class="k"><b>${n}</b><span>${w}</span></span><span class="s ${ok ? cls(r) : "k no"}"${ok ? ` style="font-size:24px; line-height:1.3; font-weight:${w}"` : ""}>${ok ? "Roses that sleep on the plane" : "This font does not have it"}</span></div>`; }).join("")}</div>`)).join("")}
+  ${sec("Characters", "Accents, currency and ligatures, heading font first.", `<p class="glyphs h">${C.glyphs}</p><p class="glyphs t" style="font-size:22px; margin-top:16px">${C.glyphs}</p>`)}
+  ${sec("Numbers", "In a table, the digits should line up. If both columns look the same, the font has only one set.", `<div class="figs t">${[["Default figures","normal"],["Tabular figures","lining-nums tabular-nums"]].map(([n, v]) => `<div class="f" style="font-variant-numeric:${v}"><span class="k">${n}</span>1,117.10<br>38,940.75<br>206,381.00</div>`).join("")}</div>`)}
+  ${sec("Line height", "The same paragraph, tight, as set and loose.", `<div class="three t">${[["Tight, 1.3","1.3"],["As set in the panel","var(--blh)"],["Loose, 1.9","1.9"]].map(([n, v]) => `<div><span class="k">${n}</span><p style="font-size:16px; line-height:${v}">${C.p2}</p></div>`).join("")}</div>`)}
+  ${sec("Line length", "Between 45 and 75 characters is comfortable for long reading.", `<div class="rows">${[["Short","45"],["Comfortable","66"],["Long","90"]].map(([n, c]) => `<div><span class="k"><b>${n}</b><span>About ${c} characters</span></span><p class="t" style="margin:0; font-size:16px; max-width:${Math.round(c * .87)}ch">${C.p3}</p></div>`).join("")}</div>`, "wide")}
+  ${sec("Styles together", "How the roles work next to each other.", `<div class="three use t">
+    <div><span class="k">Page heading</span><span class="lb" style="color:var(--acc-ink)">${C.kick}</span><h3 class="h" style="font-size:29px">${C.h2}</h3><p style="font-size:16px; color:var(--pmid)">A rose loses about a day of vase life for every hour it spends warm.</p></div>
+    <div><span class="k">Card</span><h3 class="h" style="font-size:23px">Freedom, 60 cm</h3><p style="font-size:14px; color:var(--pmid)">1,200 stems, cut at 04:40 and kept at 2 °C.</p><p class="h" style="font-size:29px">$38.50</p><span class="lb bt">Book cargo space</span></div>
+    <div><span class="k">Form</span><span class="lb">Delivery address</span><span class="fl" style="font-size:16px">Calle 72 # 10-34, Bogotá</span><span style="font-size:12px; line-height:1.4; color:var(--pdim)">We only use it for this order.</span><span class="lb bt">Save address</span></div></div>`)}</div>`;
+}
 function viewHTML(i){
   const v = S.view;
-  if (v === "editorial") return `<article class="ed">
-    <p class="kick t">${C.kick}</p><h1 class="h">${C.h1}</h1><p class="deck t">${C.deck}</p><p class="by t">${C.by}</p>
-    <div class="t"><p>${C.p1}</p><p>${C.p2}</p><h2 class="h">${C.h2}</h2><p>${C.p3}</p>
-    <blockquote>${C.quote}</blockquote>
-    <div class="stats">${C.stats.map(([k,v]) => `<div><span>${k}</span><b>${v}</b></div>`).join("")}</div></div></article>`;
-  if (v === "mobile") return `<div class="mob">
-    <div class="phone"><div class="bar t"><span>9:41</span><span>Field notes</span></div><div class="scr t">
-      <p class="kick">Field notes</p><h1 class="h">${C.h1}</h1><p class="deck">${C.deck}</p><p>${C.p1}</p></div></div>
-    <div class="phone"><div class="bar t"><span>9:41</span><span>Orders</span></div><div class="scr t">
-      <h1 class="h" style="font-size:calc(var(--base)*1.618)">Today's harvest</h1>
-      <div class="card"><h3 class="h">Freedom, 60 cm</h3><p>1,200 stems · cut 04:40 · 2 °C</p></div>
-      <div class="card"><h3 class="h">Explorer, 50 cm</h3><p>860 stems · cut 05:10 · 2 °C</p></div>
-      <div class="card"><h3 class="h">Mondial, 70 cm</h3><p>430 stems · cut 05:35 · 3 °C</p></div>
-      <span class="cta">Book cargo space</span></div></div></div>`;
-  if (v === "sizes"){
-    const p = S.pairs[i];
-    const rows = [["Heading 1","h","var(--h1)"],["Heading 2","h","var(--h2)"],["Heading 3","h","var(--h3)"],["Body","t","var(--base)"],["Small","t","var(--small)"],["Caption","t","var(--cap)"]];
-    return `<div class="sizes">
-      <section><p class="sh">Sizes on a golden ratio, from <b>${p.h.fam}</b> and <b>${p.b.fam}</b></p>
-      <div class="ladder">${rows.map(([k,c,s]) => `<div><span class="k">${k}</span><span class="s ${c}" style="font-size:${s}">${C.h1}</span></div>`).join("")}</div></section>
-      <section><p class="sh">Characters</p><p class="glyphs h">${C.glyphs}</p><p class="glyphs t" style="font-size:22px">${C.glyphs}</p></section>
-      <section><p class="sh">Body text at three sizes</p><div class="three t">${[["Caption","var(--cap)"],["Small","var(--small)"],["Body","var(--base)"]].map(([k,s]) => `<div><span class="sh" style="margin:0">${k}</span><p style="font-size:${s}">${C.p2}</p></div>`).join("")}</div></section></div>`;
-  }
+  if (v === "editorial") return editorialHTML();
+  if (v === "mobile") return mobileHTML();
+  if (v === "sizes") return sizesHTML(i);
   /* one poster: running head, artwork, running foot */
   const ps = (cls, head, art, foot, ruled) => `<article class="ps ${cls}"><div class="in"><div class="top t"><b>Sabana Rosa</b><span>${head}</span></div>${art}<div class="end t${ruled ? " ruled" : ""}"><span>${foot[0]}</span><span>${foot[1]}</span></div></div></article>`;
   return `<div class="brand"><div class="wall">
@@ -480,6 +703,7 @@ function applyVars(el, i){
   el.style.setProperty("--hls", p.h.ls + "em"); el.style.setProperty("--hlh", p.h.lh);
   ensureFont(p.b.fam); el.style.setProperty("--bf", stack(p.b.fam)); el.style.setProperty("--bw", p.b.w);
   el.style.setProperty("--bls", p.b.ls + "em"); el.style.setProperty("--blh", p.b.lh);
+  el.querySelectorAll("[data-spec]").forEach(e => { e.textContent = specText(p, e.dataset.spec); });
   el.style.setProperty("--acc", accOf(i)); el.style.setProperty("--acc-ink", i ? "var(--b-ink)" : "var(--a-ink)"); el.style.setProperty("--on-acc", i ? "var(--on-b)" : "var(--on-a)");
 }
 function stageHTML(){
@@ -487,9 +711,39 @@ function stageHTML(){
   return Array.from({length:n}, (_, i) => `<section class="sheet${i === S.active ? " active" : ""}" data-i="${i}" aria-label="Pair ${i ? "B" : "A"}">
     <div class="tag"><b>Pair ${i ? "B" : "A"}</b><span>${esc(S.pairs[i].h.fam)} + ${esc(S.pairs[i].b.fam)}</span></div>${viewHTML(i)}</section>`).join("");
 }
+/* Reading place. The same view always has the same elements in the same order, so the place is
+   "the element in the middle of the screen, this far from the middle", which survives a rebuild and a font that reflows the text. */
+let settle = null;
+const placeOf = {}; // one per view, so coming back to Posters returns to the same poster
+const leaves = s => [...s.querySelectorAll("*")].filter(e => !e.children.length && e.offsetHeight);
+const midY = s => { const b = s.getBoundingClientRect(); return b.top + b.height / 2; };
+function readPlace(){
+  const st = $(".stage"); if (!st || st.dataset.view !== S.view) return null;
+  return [...st.querySelectorAll(".sheet")].map(s => {
+    if (!s.scrollTop) return null;
+    const b = s.getBoundingClientRect(), cx = b.left + b.width / 2; let best = null;
+    leaves(s).forEach((e, n) => {
+      const r = e.getBoundingClientRect(), far = Math.hypot(Math.max(r.left - cx, 0, cx - r.right), Math.max(r.top - midY(s), 0, midY(s) - r.bottom));
+      if (!best || far < best.far) best = { n, far, off:(r.top + r.bottom) / 2 - midY(s) };
+    });
+    return best;
+  });
+}
+function putPlace(place){
+  settle = null; if (!place || !place.some(Boolean)) return;
+  settle = () => document.querySelectorAll(".sheet").forEach(s => {
+    const i = +s.dataset.i, p = i in place ? place[i] : place[0]; if (!p) return; // a new pair B opens at the place of pair A
+    const e = leaves(s)[p.n]; if (!e) return;
+    const r = e.getBoundingClientRect(); s.scrollTop += (r.top + r.bottom) / 2 - midY(s) - p.off;
+  });
+  settle();
+}
+/* a new font arrives a moment later and moves the text: settle again, until the user does something */
+document.fonts.addEventListener("loadingdone", () => { if (settle) requestAnimationFrame(() => settle?.()); });
+["wheel", "touchstart", "pointerdown", "keydown"].forEach(ev => window.addEventListener(ev, () => { settle = null; }, { capture:true, passive:true }));
 function renderStage(){
   const st = $(".stage"); if (!st) return;
-  st.innerHTML = stageHTML();
+  st.innerHTML = stageHTML(); st.dataset.view = S.view;
   st.querySelectorAll(".sheet").forEach(s => applyVars(s, +s.dataset.i));
 }
 function moveInd(animate = true){
@@ -511,9 +765,9 @@ function faceHTML(role, pi = S.active){
   const fixed = meta.min === meta.max;
   return `<div class="face" data-role="${role}" data-pi="${pi}" style="--acc:${accOf(pi)}">
     <div class="role">${label}</div>
-    <div class="pick"><button type="button" data-pick="${role}" data-pi="${pi}" aria-haspopup="listbox"><span style="font-family:'${f.fam}'">${esc(f.fam)}</span>${ico.chev}</button></div>
+    <div class="pick"><button type="button" data-pick="${role}" data-pi="${pi}" aria-haspopup="dialog" aria-expanded="false"><span style="font-family:'${f.fam}'">${esc(f.fam)}</span>${ico.chev}</button></div>
     <label class="slider"><span>Weight</span><input type="range" data-k="w" data-role="${role}" data-pi="${pi}" min="${meta.min}" max="${meta.max}" step="1" value="${f.w}" ${fixed ? "disabled" : ""}><output>${fixed ? "One weight" : f.w}</output></label>
-    <details class="more"><summary>More</summary><div class="in">
+    <details class="more" ${S.more[role + pi] ? "open" : ""}><summary>More</summary><div class="in">
       <label class="slider"><span>Tracking</span><input type="range" data-k="ls" data-role="${role}" data-pi="${pi}" min="-0.06" max="0.12" step="0.005" value="${f.ls}"><output>${(+f.ls).toFixed(3)}</output></label>
       <label class="slider"><span>Leading</span><input type="range" data-k="lh" data-role="${role}" data-pi="${pi}" min="0.9" max="2" step="0.02" value="${f.lh}"><output>${(+f.lh).toFixed(2)}</output></label>
     </div></details></div>`;
@@ -521,38 +775,42 @@ function faceHTML(role, pi = S.active){
 const viewsHTML = (cls="") => `<div class="seg vseg ${cls}" role="group" aria-label="View"><span class="ind" aria-hidden="true"></span>${VIEWS.map(([k,l]) => `<button data-view="${k}" aria-pressed="${S.view === k}">${l}</button>`).join("")}</div>`;
 const pairTabsHTML = () => S.compare ? `<div class="pairtabs" role="group" aria-label="Editing pair">${[0,1].map(i => `<button data-pair="${i}" aria-pressed="${S.active === i}"><i style="background:${accOf(i)}"></i>Pair ${i ? "B" : "A"}</button>`).join("")}<button data-act="uncompare" title="Remove pair B" aria-label="Remove pair B">${ico.x}</button></div>` : "";
 const compareHTML = () => S.compare ? "" : `<button class="addcmp" data-act="compare">${ico.plus} Compare with another pair</button>`;
-const themeBtn = () => `<button class="btn icon" data-act="theme" aria-label="${S.theme === "dark" ? "Light" : "Dark"} sheet" title="Switch to ${S.theme === "dark" ? "light" : "dark"}">${S.theme === "dark" ? ico.sun : ico.moon}</button>`;
-const shuffleBtn = (cls="btn solid round") => `<button class="${cls}" data-act="shuffle">${ico.dice} Shuffle</button>`;
-const topRight = () => `<button class="btn ghost" data-act="feedback">${ico.msg} Feedback</button><button class="btn" data-act="share">${ico.share} Share</button>`;
+const themeBtn = () => `<button class="btn icon ghost" data-act="theme" aria-label="${S.theme === "dark" ? "Light" : "Dark"} sheet" title="Switch to ${S.theme === "dark" ? "light" : "dark"}">${S.theme === "dark" ? ico.sun : ico.moon}</button>`;
+const shuffleBtn = (cls="btn solid") => `<button class="${cls}" data-act="shuffle">${ico.dice} Shuffle</button>`;
+const topRight = () => `<button class="btn ghost" data-act="feedback" aria-haspopup="dialog" aria-expanded="false">${ico.msg} Feedback</button><button class="btn" data-act="share" aria-haspopup="dialog" aria-expanded="false">${ico.share} Share</button>`;
 const phoneParts = () => `
-  <div class="ptop"><div class="r"><span class="title">Type Check</span><span class="sp"></span>${themeBtn()}${FEEDBACK_FORM ? `<button class="btn icon" data-act="feedback" aria-label="Feedback">${ico.msg}</button>` : ""}<button class="btn icon" data-act="share" aria-label="Share">${ico.share}</button></div>${viewsHTML()}</div>`;
+  <div class="ptop"><div class="r"><span class="title">Type Check</span><span class="sp"></span>${themeBtn()}${FEEDBACK_FORM ? `<button class="btn icon ghost" data-act="feedback" aria-haspopup="dialog" aria-expanded="false" aria-label="Feedback">${ico.msg}</button>` : ""}<button class="btn icon ghost" data-act="share" aria-haspopup="dialog" aria-expanded="false" aria-label="Share">${ico.share}</button></div>${viewsHTML()}</div>`;
 const phoneBottom = () => `<div class="pbot">
-  <button class="chip" data-act="psheet" data-role="h"><small>Headings</small><span style="font-family:'${P().h.fam}'">${esc(P().h.fam)}</span></button>
-  <button class="chip" data-act="psheet" data-role="b"><small>Body</small><span style="font-family:'${P().b.fam}'">${esc(P().b.fam)}</span></button>
+  <button class="chip" data-act="psheet" data-role="h" aria-haspopup="dialog" aria-expanded="false"><small>Headings</small><span style="font-family:'${P().h.fam}'">${esc(P().h.fam)}</span></button>
+  <button class="chip" data-act="psheet" data-role="b" aria-haspopup="dialog" aria-expanded="false"><small>Body</small><span style="font-family:'${P().b.fam}'">${esc(P().b.fam)}</span></button>
   <button class="btn solid icon" data-act="shuffle" aria-label="Shuffle">${ico.dice}</button></div>`;
 
 /* ── shells ─────────────────────────────────────── */
 function render(){
-  document.querySelector('meta[name="theme-color"]').content = S.theme === "dark" ? "#1a1a19" : "#fbfbf8";
+  const place = readPlace(); // before anything changes the layout
+  document.querySelector('meta[name="theme-color"]').content = S.theme === "dark" ? "#141414" : "#fafafa";
   document.body.dataset.theme = S.theme; document.body.dataset.layout = S.layout;
   document.body.dataset.compare = S.compare ? "on" : "off"; document.body.dataset.min = S.min ? "on" : "off";
-  const app = $("#app"), L = S.layout;
+  const app = $("#app"), L = S.layout, panelTop = $(".l2card")?.scrollTop || 0;
+  app.classList.toggle("enter", app.dataset.min !== String(S.min)); app.dataset.min = S.min;
   if (L === "l2"){
     const mark = `<svg class="tclogo" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 20L7.065 14.13A5.663 5.663 0 0 0 2 11L2 10L9 10L12 16L18 4L22 4L14 20Z"/></svg>`;
     const sec = i => `<section class="pairsec${i && S.justAdded ? " new" : ""}" aria-label="Pair ${i ? "B" : "A"}"><div class="sechd"><span class="dot" style="--acc:${accOf(i)}"></span>Pair ${i ? "B" : "A"}<span class="sp"></span>${i
         ? `<button class="btn icon ghost" data-act="uncompare" aria-label="Delete pair B" title="Delete pair B">${ico.x}</button>` : ""}</div>
       ${faceHTML("h", i)}${faceHTML("b", i)}</section>`;
     const card = S.min
-      ? `<div class="float l2min">${mark}<span class="title">Type Check</span><span class="vdiv" aria-hidden="true"></span>${viewsHTML()}<span class="vdiv" aria-hidden="true"></span><button class="btn icon" data-act="min" aria-label="Expand the side panel" title="Expand">${ico.expand}</button></div>`
+      ? `<div class="float l2min">${mark}<span class="title">Type Check</span><span class="vdiv" aria-hidden="true"></span>${viewsHTML()}<span class="vdiv" aria-hidden="true"></span><button class="btn icon ghost" data-act="min" aria-label="Expand the side panel" title="Expand">${ico.expand}</button></div>`
       : `<div class="float l2card" aria-label="Controls"><div class="brandrow">${mark}<span class="title">Type Check</span><span class="sp"></span><button class="btn icon ghost" data-act="min" aria-label="Collapse the side panel" title="Collapse">${ico.minimize}</button></div>
           <section class="viewsec" aria-label="View"><span class="lbl">View</span>${viewsHTML()}</section>
           ${sec(0)}${S.compare ? sec(1) : ""}
-          <div class="acts">${S.compare ? "" : `<button class="addcmp" data-act="compare">${ico.plus} Add pair B</button>`}${shuffleBtn("btn round")}</div></div>`;
+          <div class="acts">${S.compare ? "" : `<button class="addcmp" data-act="compare">${ico.plus} Add pair B</button>`}${shuffleBtn("btn")}</div></div>`;
     app.innerHTML = `${phoneParts()}
     <div class="stage"></div>${card}
-    <div class="float l2acts">${FEEDBACK_FORM || TUNE ? `<button class="btn ghost" data-act="feedback">${ico.msg} Feedback</button>` : ""}${themeBtn()}<button class="btn solid" data-act="share">${ico.share} Share</button></div>${phoneBottom()}`;
+    <div class="float l2acts">${FEEDBACK_FORM || TUNE ? `<button class="btn ghost" data-act="feedback" aria-haspopup="dialog" aria-expanded="false">${ico.msg} Feedback</button>` : ""}${themeBtn()}<button class="btn solid" data-act="share" aria-haspopup="dialog" aria-expanded="false">${ico.share} Share</button></div>${phoneBottom()}`;
   }
-  renderStage();
+  renderStage(); putPlace(place);
+  if ($(".l2card")) $(".l2card").scrollTop = panelTop;
+  if (S.justAdded) $(".pairsec.new")?.scrollIntoView({ block:"nearest" });
   applyTune();
   writeHash();
   requestAnimationFrame(() => moveInd(false));
@@ -560,37 +818,56 @@ function render(){
 }
 
 /* ── popovers ───────────────────────────────────── */
-let popEl = null, popBack = null;
+/* One set of rules for everything that opens: a click outside, Escape, the X, or its own button closes it.
+   It is always placed inside the visible screen, and scrolls inside itself when the screen is short. */
+let popEl = null, popBack = null, popPlace = "below", fbDraft = "";
+const closeBtn = `<button type="button" class="btn icon ghost" data-act="closepop" aria-label="Close" title="Close">${ico.x}</button>`;
+const popHead = t => `<div class="pophd"><h3>${t}</h3>${closeBtn}</div>`;
+const visible = sel => [...document.querySelectorAll(sel)].find(e => e.offsetWidth);
 function closePop(){ if (popEl){ popEl.remove(); popEl = null; } document.querySelectorAll('[aria-expanded="true"]').forEach(b => b.setAttribute("aria-expanded","false")); }
-function openPop(anchor, html, place="below"){
-  closePop(); popBack = opSel(anchor);
+function openPop(anchor, html, place="below", back=opSel(anchor)){
+  closePop(); popBack = back; popPlace = place;
   popEl = document.createElement("div"); popEl.className = "pop"; popEl.innerHTML = html;
+  popEl.setAttribute("role", "dialog"); popEl.setAttribute("aria-label", anchor.getAttribute("aria-label") || anchor.innerText.trim());
   document.body.appendChild(popEl);
-  const r = anchor.getBoundingClientRect(), pw = popEl.offsetWidth, ph = popEl.offsetHeight;
-  let x, y;
-  if (place === "right"){ x = r.right + 10; y = Math.min(r.top, innerHeight - ph - 12); }
-  else if (place === "above"){ x = r.left; y = r.top - ph - 8; }
-  else { x = r.left; y = r.bottom + 8; if (y + ph > innerHeight - 8) y = r.top - ph - 8; }
-  x = Math.max(8, Math.min(x, innerWidth - pw - 8)); y = Math.max(8, y);
-  popEl.style.left = x + "px"; popEl.style.top = y + "px";
+  visible(back)?.setAttribute("aria-expanded", "true");
+  placePop();
   return popEl;
+}
+function placePop(){
+  if (!popEl || popEl.classList.contains("psheet")) return;
+  const a = visible(popBack); if (!a){ closePop(); return; }
+  const vv = window.visualViewport, top0 = vv ? vv.offsetTop : 0, H = vv ? vv.height : innerHeight, W = innerWidth, st = popEl.style;
+  st.width = ""; st.maxHeight = H - 16 + "px";
+  if (popPlace === "right" && W <= 720){ st.width = W - 16 + "px"; st.left = "8px"; st.top = top0 + 8 + "px"; return; } // phone: full width at the top, clear of the keyboard
+  /* line up with the floating surface the button sits on, not with the button */
+  const r = a.getBoundingClientRect(), f = (a.closest(".float") || a.closest(".ptop") || a).getBoundingClientRect(), pw = popEl.offsetWidth;
+  if (popPlace === "right"){
+    st.left = Math.min(f.right + 8, W - pw - 8) + "px";
+    st.top = Math.max(8, Math.min(r.top, H - popEl.offsetHeight - 8)) + "px";
+  } else {
+    const y = f.bottom + 8, inset = a.closest(".ptop") ? 8 : 0;
+    st.left = Math.max(8, Math.min(f.right - inset, W - 8) - pw) + "px"; st.top = y + "px"; st.maxHeight = H - y - 8 + "px";
+    st.setProperty("--from", "top right");
+  }
 }
 function openPicker(t){
   const role = t.dataset.pick, pi = +(t.dataset.pi ?? S.active), inSheet = !!t.closest(".pop");
-  const back = inSheet ? `[data-act="psheet"][data-role="${role}"]` : opSel(t);
-  openPop(t, fontList(role, pi), innerWidth > 720 ? "right" : "below"); popBack = back;
-  if (!inSheet) t.setAttribute("aria-expanded", "true");
-  fillList(); setTimeout(() => popEl?.querySelector("input[type=search]")?.focus(), 20);
+  openPop(t, fontList(role, pi), "right", inSheet ? `[data-act="psheet"][data-role="${role}"]` : opSel(t));
+  popEl.classList.add("haspicker"); popEl.setAttribute("aria-label", `${role === "h" ? "Heading" : "Body"} typeface, pair ${pi ? "B" : "A"}`);
+  fillList(); placePop();
+  popEl.querySelector('.fontlist [aria-selected="true"]')?.scrollIntoView({ block:"center" });
+  setTimeout(() => popEl?.querySelector("input[type=search]")?.focus({ preventScroll:true }), 20);
 }
 /* where focus goes when a popover closes: render() rebuilds the buttons, so keep a selector, not a node */
 const opSel = t => t.dataset.pick ? `[data-pick="${t.dataset.pick}"][data-pi="${t.dataset.pi}"]` : `[data-act="${t.dataset.act}"]` + (t.dataset.role ? `[data-role="${t.dataset.role}"]` : "");
-function focusBack(sel){ if (sel) [...document.querySelectorAll(sel)].find(e => e.offsetWidth)?.focus(); }
+function focusBack(sel){ if (sel) visible(sel)?.focus({ preventScroll:true }); }
 const pickMemo = { h:{ q:"", cat:"all" }, b:{ q:"", cat:"all" } };
 const PICK_CATS = [["all","All"],["Serif","Serif"],["Sans Serif","Sans"],["Display","Display"],["Monospace","Mono"],["Handwriting","Script"]];
 function fontList(role, pi = S.active){
   const m = pickMemo[role];
   return `<div class="picker" data-role="${role}" data-pi="${pi}">
-    <input type="search" placeholder="Search ${CATALOG.size.toLocaleString("en")} Google Fonts" aria-label="Search typefaces" value="${esc(m.q)}" autocomplete="off" spellcheck="false">
+    <div class="find"><input type="search" placeholder="Search ${CATALOG.size.toLocaleString("en")} Google Fonts" aria-label="Search typefaces" value="${esc(m.q)}" autocomplete="off" spellcheck="false">${closeBtn}</div>
     <div class="cats" role="group" aria-label="Category">${PICK_CATS.map(([k, l]) => `<button data-cat="${k}" aria-pressed="${m.cat === k}">${l}</button>`).join("")}</div>
     <div class="fontlist" role="listbox" aria-label="${role === "h" ? "Heading" : "Body"} typeface"></div>
     <span class="count" aria-live="polite"></span></div>`;
@@ -636,10 +913,10 @@ const FEEDBACK_FORM = "https://docs.google.com/forms/d/e/1FAIpQLSch77WiNfD1GSIVZ
 const FEEDBACK_ENTRY = "entry.329200652";
 function sendFeedback(text){
   const box = $(".fbbox");
-  if (!FEEDBACK_FORM){ box.innerHTML = `<h3>Not connected</h3><p>Tune preview only: the Google Form is not set yet, so nothing was sent.</p>`; return; }
+  if (!FEEDBACK_FORM){ box.innerHTML = `${popHead("Not connected")}<p>Tune preview only: the Google Form is not set yet, so nothing was sent.</p>`; return; }
   fetch(FEEDBACK_FORM, { method:"POST", mode:"no-cors", body:new URLSearchParams({ [FEEDBACK_ENTRY]:text }) })
-    .then(() => { box.innerHTML = `<h3>Thanks</h3><p class="sent">Sent. Every note gets read.</p>`; track("feedback_sent"); })
-    .catch(() => { box.innerHTML = `<h3>Not sent</h3><p>The connection failed. Copy your note and try again in a moment.</p><textarea readonly>${esc(text)}</textarea>`; });
+    .then(() => { fbDraft = ""; box.innerHTML = `${popHead("Thanks")}<p class="sent">Sent. Every note gets read.</p>`; track("feedback_sent"); })
+    .catch(() => { box.innerHTML = `${popHead("Not sent")}<p>The connection failed. Copy your note and try again in a moment.</p><textarea readonly>${esc(text)}</textarea>`; });
 }
 async function copyText(t){
   try { await navigator.clipboard.writeText(t); return true; }
@@ -682,10 +959,19 @@ function readHash(){
 }
 
 /* ── events ─────────────────────────────────────── */
+/* light dismiss. On press, so dragging a slider or selecting text also closes it; its own button is left to the click, which toggles. */
+let dismissed = false;
+const isOpener = el => !!popBack && !!el.closest(popBack);
+document.addEventListener("pointerdown", e => {
+  dismissed = false;
+  if (!popEl || popEl.contains(e.target) || isOpener(e.target)) return;
+  closePop(); dismissed = true;
+}, true);
 document.addEventListener("click", e => {
-  const t = e.target.closest("button, .sheet");
-  if (!t){ if (popEl && !e.target.closest(".pop")) closePop(); return; }
+  const t = e.target.closest("button, .sheet"), justClosed = dismissed; dismissed = false;
+  if (!t) return;
   if (t.closest(".pop")){
+    if (t.dataset.act === "closepop"){ const back = popBack; closePop(); focusBack(back); return; }
     if (t.dataset.pick){ openPicker(t); return; }
     if (t.dataset.cat){ const pk = t.closest(".picker"); pickMemo[pk.dataset.role].cat = t.dataset.cat; pk.querySelectorAll("[data-cat]").forEach(b => b.setAttribute("aria-pressed", String(b === t))); fillList(); return; }
     if (t.dataset.font){ track("font_pick"); const pi = +(t.dataset.pi ?? S.active); S.active = pi; const f = S.pairs[pi][t.dataset.role]; f.fam = t.dataset.font; const m = F(f.fam); f.w = Math.min(m.max, Math.max(m.min, f.w)); const back = popBack; closePop(); render(); focusBack(back); }
@@ -694,19 +980,16 @@ document.addEventListener("click", e => {
     if (t.dataset.act === "send"){ const ta = $(".pop textarea"); if (!ta.value.trim()){ ta.focus(); return; } sendFeedback(ta.value.trim()); }
     return;
   }
-  if (t.classList.contains("sheet")){ if (S.compare && +t.dataset.i !== S.active){ S.active = +t.dataset.i; render(); } return; }
+  if (popEl){ const own = isOpener(t); closePop(); if (own) return; }
+  if (t.classList.contains("sheet")){ if (justClosed) return; if (S.compare && +t.dataset.i !== S.active){ S.active = +t.dataset.i; render(); } return; }
   const a = t.dataset.act;
   if (t.dataset.pick){ openPicker(t); return; }
   if (t.dataset.view){
-    S.view = t.dataset.view; track("view_" + S.view); writeHash();
+    placeOf[S.view] = readPlace(); S.view = t.dataset.view; track("view_" + S.view); writeHash();
     document.querySelectorAll("[data-view]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.view === S.view)));
-    moveInd(); renderStage(); swapStage(); return;
+    moveInd(); renderStage(); putPlace(placeOf[S.view]); swapStage(); return;
   }
   if (t.dataset.pair){ S.active = +t.dataset.pair; render(); return; }
-  if (t.dataset.fly){
-    const open = t.getAttribute("aria-expanded") === "true"; closePop(); if (open) return;
-    openPop(t, `<div class="flyout">${pairTabsHTML()}${faceHTML(t.dataset.fly)}</div>`, "right"); t.setAttribute("aria-expanded","true"); return;
-  }
   if (a === "shuffle"){ track("shuffle");
     const keep = P(), pool = PAIRS.filter(q => q[0] !== keep.h.fam || q[2] !== keep.b.fam);
     const p = pool[Math.floor(Math.random() * pool.length)];
@@ -716,15 +999,16 @@ document.addEventListener("click", e => {
   if (a === "uncompare"){ track("compare_remove"); S.compare = false; S.active = 0; S.pairs.length = 1; render(); return; }
   if (a === "min"){ S.min = !S.min; closePop(); render(); return; }
   if (a === "theme"){ S.theme = S.theme === "dark" ? "light" : "dark"; render(); pulse(document.querySelector('.l2acts [data-act="theme"]')); return; }
-  if (a === "share"){ track("share_open"); openPop(t, `<div class="sharebox"><h3>Share ${S.compare ? "these pairs" : "this pair"}</h3><p>Anyone with the link sees ${S.compare ? "both pairs" : "this pair"} exactly like this.</p>
+  if (a === "share"){ track("share_open"); openPop(t, `<div class="sharebox">${popHead(`Share ${S.compare ? "these pairs" : "this pair"}`)}<p>Anyone with the link sees ${S.compare ? "both pairs" : "this pair"} exactly like this.</p>
     <div class="linkrow"><input readonly aria-label="Share link" value="${esc(shareURL())}"><button class="btn solid" data-act="copy">Copy link</button></div>
-    <details><summary>Show CSS</summary><pre tabindex="0">${esc(cssText())}</pre><div class="row"><button class="btn" data-act="copycss">Copy CSS</button></div></details>
+    <details class="more"><summary>Show CSS</summary><pre tabindex="0">${esc(cssText())}</pre><div class="row"><button class="btn" data-act="copycss">Copy CSS</button></div></details>
     ${CLARITY_ID ? `<p class="fine">Anonymous usage stats via Microsoft Clarity, no cookies.</p>` : ""}</div>`, "below"); return; }
-  if (a === "feedback"){ openPop(t, `<div class="fbbox"><h3>Feedback</h3><p>What would make Type Check better for your work?</p><textarea aria-label="Your feedback" placeholder="I'd like to…"></textarea><button class="btn solid" data-act="send">Send</button></div>`); setTimeout(() => $(".pop textarea")?.focus(), 30); return; }
-  if (a === "psheet"){ openPop(t, faceHTML(t.dataset.role)); popEl.classList.add("psheet"); popEl.querySelectorAll("input[type=range]").forEach(setPct); popEl.style.left = ""; popEl.style.top = ""; return; }
+  if (a === "feedback"){ openPop(t, `<div class="fbbox">${popHead("Feedback")}<p>What would make Type Check better for your work?</p><textarea aria-label="Your feedback" placeholder="I'd like to…">${esc(fbDraft)}</textarea><button class="btn solid" data-act="send">Send</button></div>`); setTimeout(() => $(".pop textarea")?.focus(), 30); return; }
+  if (a === "psheet"){ openPop(t, popHead(t.dataset.role === "h" ? "Headings" : "Body") + faceHTML(t.dataset.role)); popEl.classList.add("psheet"); popEl.querySelectorAll("input[type=range]").forEach(setPct); popEl.removeAttribute("style"); return; }
 });
 document.addEventListener("input", e => {
   if (e.target.matches(".picker input[type=search]")){ pickMemo[e.target.closest(".picker").dataset.role].q = e.target.value; fillList(); return; }
+  if (e.target.matches(".fbbox textarea:not([readonly])")){ fbDraft = e.target.value; return; } // closing the box keeps the note
   const r = e.target; if (!r.dataset || !r.dataset.k) return;
   const pi = +(r.dataset.pi ?? S.active), f = S.pairs[pi][r.dataset.role], k = r.dataset.k; f[k] = +r.value;
   if (S.active !== pi){ S.active = pi; document.querySelectorAll(".sheet").forEach(x => x.classList.toggle("active", +x.dataset.i === pi)); }
@@ -741,7 +1025,9 @@ document.addEventListener("keydown", e => {
   const next = e.key === "ArrowDown" ? (i < 0 ? 0 : Math.min(opts.length - 1, i + 1)) : Math.max(0, i - 1);
   opts[next].focus();
 });
-window.addEventListener("resize", () => { closePop(); moveInd(false); });
+document.addEventListener("toggle", e => { const f = e.target.closest?.(".face"); if (f && e.target.isConnected) S.more[f.dataset.role + f.dataset.pi] = e.target.open; }, true);
+window.addEventListener("resize", () => { placePop(); moveInd(false); });
+window.visualViewport?.addEventListener("resize", placePop);
 
 /* ── colour tuning (only with ?tune in the URL; never seen by users) ──
    Edits the theme tokens live, per theme. Picks are kept in this browser
@@ -750,11 +1036,11 @@ const TUNE = new URLSearchParams(location.search).has("tune");
 const TUNE_GROUPS = [
   ["Pair A", [["--a","Fill"],["--a-ink","Text on sheet"],["--on-a","Text on fill"]]],
   ["Pair B", [["--b","Fill"],["--b-ink","Text on sheet"],["--on-b","Text on fill"]]],
-  ["Components", [["--raised","Panel surface"],["--panel","Inputs and hovers"],["--line","Borders"],["--line-soft","Dividers"],["--fg","Text"],["--fg-mid","Text mid"],["--fg-dim","Text dim"],["--solid","Solid button"],["--on-solid","Solid button text"]]],
+  ["Components", [["--raised","Panel surface"],["--panel","Buttons and fields"],["--on","Selected"],["--line","Slider track"],["--line-soft","Dividers"],["--fg","Text"],["--fg-mid","Text mid"],["--fg-dim","Text dim"],["--solid","Solid button"],["--on-solid","Solid button text"]]],
   ["Type and sheet", [["--paper","Sheet background"],["--pfg","Type"],["--pmid","Type mid"],["--pdim","Type dim"],["--pline","Sheet lines"]]]
 ];
 /* contrast pairs: token -> background it sits on */
-const TUNE_ON = {"--a-ink":"--paper","--b-ink":"--paper","--on-a":"--a","--on-b":"--b","--fg":"--raised","--fg-mid":"--raised","--fg-dim":"--raised","--line":"--raised","--on-solid":"--solid","--pfg":"--paper","--pmid":"--paper","--pdim":"--paper"};
+const TUNE_ON = {"--a-ink":"--paper","--b-ink":"--paper","--on-a":"--a","--on-b":"--b","--fg":"--raised","--fg-mid":"--raised","--fg-dim":"--raised","--on-solid":"--solid","--pfg":"--paper","--pmid":"--paper","--pdim":"--paper"};
 let tuneSet = { dark:{}, light:{} };
 try { tuneSet = JSON.parse(localStorage.getItem("tc-tune")) || tuneSet; } catch(e){}
 const tuneSave = () => { try { localStorage.setItem("tc-tune", JSON.stringify(tuneSet)); } catch(e){} };
@@ -802,10 +1088,8 @@ function applyTune(){
   if (!TUNE) return;
   const b = document.body;
   TUNE_GROUPS.forEach(([, rows]) => rows.forEach(([k]) => b.style.removeProperty(k)));
-  b.style.removeProperty("--glass");
   const set = tuneSet[S.theme] || {};
   Object.entries(set).forEach(([k, v]) => b.style.setProperty(k, v));
-  if (set["--raised"]) b.style.setProperty("--glass", `color-mix(in srgb, ${set["--raised"]} 86%, transparent)`);
   fillTune();
 }
 function fillTune(){
@@ -1000,7 +1284,7 @@ window.addEventListener("resize", cpClose);
 function mountTune(){
   if (!TUNE) return;
   const css = document.createElement("style");
-  css.textContent = `.tune{position:fixed; right:16px; bottom:16px; z-index:80; width:300px; max-height:calc(100dvh - 96px); overflow-y:auto; background:var(--raised); color:var(--fg); border-radius:14px; box-shadow:var(--soft), var(--hi); font-size:12.5px}
+  css.textContent = `.tune{position:fixed; right:16px; bottom:16px; z-index:80; width:300px; max-height:calc(100dvh - 96px); overflow-y:auto; background:var(--raised); color:var(--fg); border-radius:var(--r-float); box-shadow:var(--soft); font-size:12.5px}
   .tune > summary{list-style:none; cursor:pointer; padding:12px 16px; font-weight:650; display:flex; gap:8px; align-items:center; position:sticky; top:0; background:var(--raised); z-index:1}
   .tune > summary::-webkit-details-marker{display:none}
   .tune > summary .tmode{font-weight:400; color:var(--fg-dim)}
